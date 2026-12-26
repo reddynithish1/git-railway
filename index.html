@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Git Railway</title>
+<meta name="description" content="Git Railway is a free course and game for learning Git and GitHub from zero to professional level. It has 34 short lessons with quick checks, a 20-level game where typed or tapped Git commands build a railway map of commits and branches, a free-play Git simulator, a searchable cheat sheet and a final test. Red railway-poster look with an illustrated train.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1115);--ink:light-dark(#2a141c,#f8ecea);--soft:light-dark(#6d525b,#c9b0b3);--red:light-dark(#d2301c,#8e2214);--deep:light-dark(#a92213,#66160c);--yel:#ffcd1f;--dark:#2a141c;--line:light-dark(#e7d9d8,#46303a);--pane:light-dark(#fdf0ec,#2a1a20);--link:light-dark(#b32412,#ff9c86);--grass:light-dark(#a5d077,#33512c);--tree:light-dark(#7fb553,#416a37);--ok:light-dark(#1d6b32,#8fdc9d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{line-height:1.1;font-weight:800;text-wrap:balance;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+a{color:var(--link)}code,pre,.m{font-family:"Overpass Mono",ui-monospace,monospace}code{overflow-wrap:anywhere;font-size:.93em}
+button,.btn{font:700 16px/1.2 Overpass,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.go{background:var(--yel);color:var(--dark);border-color:var(--yel)}:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}[hidden]{display:none!important}.scroll{overflow-x:auto}.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff}header .w{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:8px}
+header a{color:#fff;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}header a[aria-current]{box-shadow:inset 0 -4px var(--yel)}
+.brand{font-size:21px;font-weight:800;margin-right:auto}nav{display:flex;gap:18px}header :focus-visible,.hero :focus-visible{outline-color:#fff}
+.hero{background:var(--red);color:#fff;overflow:hidden}.hero .w{padding-block:clamp(16px,3vw,36px) 8px}.hero p{max-width:60ch;margin:12px 0 18px}
+.hero .btn{border-color:#fff;color:#fff}.hero .go{border-color:var(--yel);color:var(--dark)}.hero svg{display:block;width:100%;height:clamp(230px,34vw,400px)}
+</style>
+<header><div class="w"><a class="brand" href="#home">Git Railway</a><nav aria-label="Main"><a href="#home" data-v="home">Course</a><a href="#game" data-v="game">Game</a><a href="#cheat-sheet" data-v="cheats">Cheat sheet</a><a href="#final-test" data-v="test">Test</a></nav></div></header>
+<main>
+<section id="v-home">
+<div class="hero"><div class="w"><h1>Learn Git from zero to professional</h1>
+<p>Short lessons in plain English, and a game where your Git commands build a railway. No experience or installation needed to start.</p>
+<div class="row"><a class="btn go" id="cta" href="#what-is-git">Start lesson 1</a><a class="btn" href="#game">Play the game</a></div><p id="prog" class="m" style="margin:14px 0 0;font-size:15px"></p></div>
+<svg viewBox="0 0 1200 380" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A steam train pulling four wagons labelled edit, add, commit and push">
+<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--red)"/><stop offset="1" stop-color="#f0663a"/></linearGradient><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2734"/><stop offset="1" stop-color="#2a141c"/></linearGradient></defs>
+<path fill="url(#hs)" d="M0 0h1200v380H0z"/><circle cx="830" cy="150" r="92" fill="#ffcd1f"/>
+<path fill="#e04d2c" d="M0 210C120 150 220 140 330 190S560 250 700 180 930 120 1040 170 1160 190 1200 170V380H0z"/>
+<path fill="#b92b18" d="M0 262C160 200 280 230 420 252S700 230 830 238 1080 200 1200 240V380H0z"/>
+<g fill="#8f1c0e"><path d="M90 268l24-70 24 70zM140 272l18-54 18 54zM360 268l22-66 22 66zM470 270l16-48 16 48zM580 266l20-60 20 60z"/></g>
+<path fill="#7c170b" d="M0 300C300 276 800 290 1200 282V380H0z"/>
+<path fill="#fff" d="M0 334h1200v6H0z"/><path stroke="#ffb59f" stroke-width="9" stroke-dasharray="9 17" d="M0 346h1200"/>
+<g fill="#fff"><circle cx="1120" cy="150" r="15"/><circle cx="1092" cy="122" r="22"/><circle cx="1050" cy="98" r="30"/><circle cx="998" cy="82" r="22"/></g>
+<g id="wag"></g>
+<g><path fill="url(#hb)" d="M1040 262h104q18 0 18 20v28h-122z"/><path fill="#6a3b4c" d="M1040 262h104q10 0 14 8h-118z"/><path fill="#2a141c" d="M1116 262l-6-62h32l-6 62z"/><path fill="#ffcd1f" d="M1106 194h40v11h-40zM1136 268h8v42h-8z"/><path fill="#2a141c" d="M1024 214h62v96h-62z"/><path fill="#ffcd1f" d="M1016 204h78v13h-78zM1036 228h38v32h-38z"/><path fill="#ffe791" d="M1036 228h19v32h-19z"/><path fill="#ffcd1f" d="M1162 306l24 26h-34v-26z"/><g fill="#fff" stroke="#2a141c" stroke-width="7"><circle cx="1050" cy="312" r="19"/><circle cx="1100" cy="312" r="19"/><circle cx="1142" cy="318" r="13"/></g><path stroke="#ffcd1f" stroke-width="6" stroke-linecap="round" d="M1050 312h50"/></g>
+</svg></div>
+<style>
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:38px 44px;margin-top:28px}.stages p{margin:6px 0 12px;color:var(--soft)}
+.stages ol{list-style:none;margin:0;padding:0}.stages a{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;min-height:46px;position:relative;line-height:1.25;font-weight:600}
+.stages a::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:5px solid var(--c);background:var(--bg);z-index:1}.stages a.done::before{background:var(--yel)}
+.stages li+li a::after{content:"";position:absolute;left:9px;bottom:50%;height:46px;width:6px;background:var(--c)}.stages a:hover{text-decoration:underline}
+.how{background:var(--pane);margin-top:56px;padding-block:44px}.how .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 40px;margin-top:20px}.how p{margin:8px 0 0}
+</style>
+<div class="w" style="padding-top:44px"><h2>Your route</h2><p class="soft" style="margin:8px 0 0">Six lines, 34 stops. A stop turns yellow when you finish it.</p><div class="stages" id="stages"></div></div>
+<div class="how"><div class="w"><h2>How to learn with this page</h2><div class="g">
+<div><h3>Read one lesson</h3><p>Each takes a few minutes and ends with one question. Answer it to finish the stop.</p></div>
+<div><h3>Play the matching level</h3><p>Sixteen lessons link to a game level that uses the same command. Mistakes there cost nothing.</p></div>
+<div><h3>Repeat it on your computer</h3><p>Copy the commands into a real terminal, in a practice folder. Your hands will remember them.</p></div></div></div></div>
+</section>
+<style>
+.les{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block:32px 60px}.side{display:none}
+@media(min-width:1000px){.les{grid-template-columns:250px minmax(0,1fr)}.side{display:block;font-size:15px;line-height:1.3}.side b{display:block;margin:18px 0 4px}.side b:first-child{margin-top:0}.side a{display:block;padding:7px 10px;color:var(--ink);text-decoration:none;border-radius:6px}.side a.done{color:var(--soft)}.side a.done::after{content:" \2713"}.side a[aria-current]{background:var(--yel);color:var(--dark);font-weight:700}}
+article{max-width:760px}article h1{font-size:clamp(30px,5vw,44px);margin:6px 0 20px}article h3{margin:32px 0 8px}article p,article ul,article ol{margin:0 0 14px}article li{margin:5px 0}article ul,article ol{padding-left:24px}
+.code{background:#2a141c;color:#fff;border-radius:10px;margin:0 0 18px}.code pre{margin:0;padding:0 16px 16px;font-size:15px;line-height:1.6;overflow-x:auto}.code i{color:#e2b9a9;font-style:normal}.code button{color:#fff;border:0;font-size:14px;margin-left:auto;display:flex}:root[data-theme=dark] .code,:root[data-theme=dark] .term{background:#0f0709}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .code,:root:not([data-theme=light]) .term{background:#0f0709}}
+table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:16px}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.areas{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:0 0 18px}.areas div{flex:1 1 150px;background:var(--yel);color:var(--dark);padding:14px;border-radius:8px;line-height:1.35}.areas b{display:block;font-size:18px}.areas i{align-self:center;font:600 14px "Overpass Mono",monospace}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 14px}.two>div{background:var(--pane);padding:14px 16px;border-radius:8px}.two p{margin:6px 0 0}
+.q{background:var(--pane);border-radius:12px;padding:20px;margin-top:36px}.q p{margin:8px 0 14px}.opts{display:grid;gap:10px}.opts button{justify-content:flex-start;text-align:left;font-weight:600;background:var(--bg);border-color:var(--line);line-height:1.35}.opts .yes{background:#1d6b32;border-color:#1d6b32;color:#fff}.opts .no{border-color:var(--red);text-decoration:line-through}.why{font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;font-size:16px}}
+</style>
+<section id="v-lesson" hidden><div class="w les"><nav class="side" id="side" aria-label="Lessons"></nav><article id="art"></article></div></section>
+<style>
+.gm{padding-block:22px 56px}.lv{display:flex;gap:8px;padding:4px 4px 12px}.lv a{flex:none;width:46px;height:50px;border-radius:8px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;line-height:1.1;display:grid;place-content:center;text-align:center}.lv a span{display:block;font-size:13px;letter-spacing:-1px;color:var(--soft);height:14px}.lv a.won{border-color:var(--yel)}.lv a.won span{color:var(--ink)}.lv a[aria-current]{background:var(--yel);color:var(--dark);border-color:var(--yel)}.lv a[aria-current] span{color:var(--dark)}.lv .fp{width:auto;padding:0 14px}
+.board{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-top:8px}@media(min-width:900px){.board{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.brief{grid-column:1/-1}}
+.brief{display:grid;gap:8px 40px}@media(min-width:760px){.brief{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}.brief p{margin:8px 0 0}.brief ul{list-style:none;margin:0;padding:0}.brief li{display:flex;gap:10px;padding:5px 0;line-height:1.35}.brief li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--soft)}.brief li.ok{color:var(--ok);font-weight:700}.brief li.ok::before{content:"\2713";border-color:var(--ok);background:var(--ok);color:var(--bg);text-align:center;font-size:15px;line-height:18px}
+.map{background:var(--grass);border-radius:12px 12px 0 0;position:relative}.map svg{display:block}.map h4{position:absolute;left:12px;top:8px;margin:0;font-size:14px;background:var(--bg);padding:3px 10px;border-radius:20px;z-index:1}.map+.map{border-radius:0;border-top:4px dashed var(--bg)}
+.ar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border-radius:0 0 12px 12px;overflow:hidden;border:2px solid var(--line)}.ar>div{background:var(--bg);padding:10px;font-size:14px;line-height:1.3}.ar b{display:block;margin-bottom:6px}.ar button,.ar span{display:block;width:100%;text-align:left;padding:8px;margin-top:6px;border-radius:6px;font:600 13px/1.25 "Overpass Mono",monospace;overflow-wrap:anywhere;border:0;background:var(--pane);color:var(--ink);min-height:0}.ar button{min-height:44px;border:2px solid var(--line)}.ar em{display:block;font:600 13px Overpass,sans-serif;color:var(--soft)}.ar .ch{background:var(--yel);color:var(--dark);border-color:var(--yel)}.ar .ch em{color:var(--dark)}.ar .cf{background:var(--red);color:#fff;border-color:var(--red)}.ar .cf em{color:#fff}
+.term{background:#2a141c;color:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.out{height:210px;overflow:auto;padding:14px;font:14px/1.5 "Overpass Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}@media(min-width:900px){.out{height:290px}}.out .c{color:var(--yel)}.out .e{color:#ffab98}
+.term form{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid #5b3a47}.term input{flex:1;font:600 16px "Overpass Mono",monospace;color:#fff;background:#43232f;border:0;border-radius:8px;height:46px;padding:0 12px}.term input::placeholder{color:#d3b3bd}.tiles{display:flex;flex-wrap:wrap;gap:8px;padding:0 10px 12px}.tiles button{font:600 15px "Overpass Mono",monospace;background:#fff;color:var(--dark);border:0;padding:8px 12px;overflow-wrap:anywhere}.tiles .bk{background:#5b3a47;color:#fff;font-family:Overpass,sans-serif}.term :focus-visible{outline-color:var(--yel)}
+.msg{background:var(--pane);border-radius:10px;padding:14px 16px;margin-top:12px}.win{background:var(--yel);color:var(--dark);border-radius:12px;padding:18px 20px;margin-top:12px}.win .btn{border-color:var(--dark);color:var(--dark)}.win .go{background:var(--dark);color:#fff}.win p{margin:6px 0 14px}.win .st{font-size:30px;line-height:1}
+dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 32px));padding:20px}dialog::backdrop{background:#2a141cbb}dialog textarea{width:100%;height:190px;font:16px/1.5 "Overpass Mono",monospace;margin:12px 0;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--pane);color:var(--ink)}
+</style>
+<section id="v-game" hidden><div class="w gm">
+<nav class="lv scroll" id="lvs" aria-label="Levels"></nav>
+<div class="board"><div class="brief"><div><h2 id="gt"></h2><p id="gs"></p></div><div><ul id="gg"></ul><p class="soft" id="gc" style="font-size:15px"></p></div></div>
+<div><div class="map"><h4>Your computer</h4><div class="scroll" id="m1"></div></div><div class="map" id="mr" hidden><h4>GitHub</h4><div class="scroll" id="m2"></div></div><div class="ar" id="ar"></div></div>
+<div><div class="term"><div class="out" id="out" role="log" tabindex="0" aria-label="Terminal output"></div><form id="cf"><label for="cmd" class="m">$</label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Type or tap words" aria-label="Git command"><button class="go">Run</button></form><div class="tiles" id="tiles"></div></div>
+<div class="row" style="margin-top:12px"><button id="bh">Hint</button><button id="bu">Undo</button><button id="br">Restart</button></div><div id="msg" aria-live="polite"></div></div></div>
+</div></section>
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt"></h3><textarea id="ta" aria-label="File contents" spellcheck="false"></textarea><div class="row"><button class="go" id="ds">Save file</button><button id="dc">Cancel</button></div></dialog>
+<style>
+.ch-g{columns:2 380px;column-gap:48px;margin-top:24px}.ch-g section{break-inside:avoid;margin-bottom:30px}.ch-g dl{margin:8px 0 0}.ch-g dl div{padding:9px 0;border-bottom:1px solid var(--line)}.ch-g dt{font:600 15px "Overpass Mono",monospace;overflow-wrap:anywhere}.ch-g dd{margin:0;color:var(--soft);font-size:16px}.find{font:16px Overpass,sans-serif;height:48px;width:min(100%,420px);border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 14px}
+footer{background:var(--red);color:#fff;padding-block:28px}footer p{margin:0 0 10px;max-width:70ch}footer a{color:#fff}footer button{border-color:#fff;color:#fff}
+</style>
+<section id="v-cheats" hidden><div class="w" style="padding-block:32px 48px"><h1>Cheat sheet</h1><p>Words in &lt;angle brackets&gt; are yours to fill in.</p><label for="find" style="font-weight:700">Search</label><br><input class="find" id="find" type="search" placeholder="Try undo, branch or stash"><div class="ch-g" id="cg"></div><p id="cn" hidden>No command matches. Try a shorter word.</p></div></section>
+<section id="v-test" hidden><div class="w" style="padding-block:32px 60px"><article id="tst"></article></div></section>
+</main>
+<footer><div class="w"><p id="sync">Your progress is saved in this browser.</p><p>The game uses a simplified Git that runs inside this page. It covers everyday commands, and merges compare whole files, not lines.</p><button id="rs">Reset my progress</button></div></footer>
+<script>
+/* A small in-memory Git, used by the game. Files are plain strings; merges compare whole files. */
+class GitSim {
+  constructor(state) {
+    this.s = state || {
+      repo: false, n: 0, commits: {}, local: {}, work: {}, index: {}, branches: {}, head: { ref: 'main' },
+      tags: {}, stash: [], reflog: [], prev: null, merging: null, remote: null, linked: false, tracking: {}, upstream: {}
+    };
+  }
+  // ---------- helpers ----------
+  mk(msg, parents, tree, mate) {
+    const s = this.s; s.n++;
+    const id = ((s.n * 2654435761 + 0x3a7f19c) >>> 0).toString(16).padStart(8, '0').slice(0, 7);
+    s.commits[id] = { id, msg, parents, tree: { ...tree }, n: s.n, by: mate ? 'Asha' : 'You' };
+    if (!mate) s.local[id] = 1;
+    return id;
+  }
+  headId() { const h = this.s.head; return h.ref ? this.s.branches[h.ref] || null : h.at; }
+  tree(id) { return id ? this.s.commits[id].tree : {}; }
+  reach(ids) {
+    const seen = new Set(), q = [].concat(ids).filter(Boolean);
+    while (q.length) { const i = q.pop(); if (seen.has(i)) continue; seen.add(i); q.push(...this.s.commits[i].parents); }
+    return seen;
+  }
+  base(a, b) {
+    const A = this.reach(a), both = [...this.reach(b)].filter(i => A.has(i));
+    return both.sort((x, y) => this.s.commits[y].n - this.s.commits[x].n)[0] || null;
+  }
+  isAnc(a, b) { return !a || this.reach(b).has(a); }
+  move(id, why) {
+    const s = this.s;
+    if (s.head.ref) s.branches[s.head.ref] = id; else s.head.at = id;
+    s.reflog.unshift({ id, why });
+  }
+  rev(x) {
+    const s = this.s; if (!x) return null;
+    let m = x.match(/^(.*?)@\{(\d+)\}$/);
+    if (m && (m[1] === 'HEAD' || m[1] === '')) return s.reflog[+m[2]] ? s.reflog[+m[2]].id : null;
+    m = x.match(/^(.+?)((?:~\d*|\^)+)$/);
+    if (m) {
+      let id = this.rev(m[1]);
+      for (const p of m[2].match(/~\d*|\^/g)) {
+        let k = p === '^' || p === '~' ? 1 : +p.slice(1);
+        while (k-- && id) id = s.commits[id].parents[0] || null;
+      }
+      return id;
+    }
+    if (x === 'HEAD' || x === '@') return this.headId();
+    if (s.branches[x]) return s.branches[x];
+    if (s.tracking[x]) return s.tracking[x];
+    if (s.tags[x]) return s.tags[x];
+    if (/^[0-9a-f]{4,}$/.test(x)) return Object.keys(s.local).find(i => i.startsWith(x)) || null;
+    return null;
+  }
+  ignored(p) {
+    return (this.s.work['.gitignore'] || '').split('\n').map(l => l.trim()).filter(l => l && l[0] !== '#').some(r =>
+      r.endsWith('/') ? p.startsWith(r) : r.startsWith('*') ? p.endsWith(r.slice(1)) : p === r);
+  }
+  files() {
+    const s = this.s, H = this.tree(this.headId()), o = { staged: [], changed: [], untracked: [], conflict: [] };
+    const all = [...new Set([...Object.keys(H), ...Object.keys(s.index), ...Object.keys(s.work)])].sort();
+    for (const p of all) {
+      if (s.merging && s.merging.conf.includes(p)) { o.conflict.push(p); continue; }
+      const h = H[p], i = s.index[p], w = s.work[p];
+      if (i !== h) o.staged.push([p, h === undefined ? 'new file' : i === undefined ? 'deleted' : 'modified']);
+      if (i === undefined) { if (w !== undefined && !this.ignored(p)) o.untracked.push(p); }
+      else if (w !== i) o.changed.push([p, w === undefined ? 'deleted' : 'modified']);
+    }
+    return o;
+  }
+  clean() { const f = this.files(); return !f.staged.length && !f.changed.length && !f.conflict.length; }
+  // move working folder + staging area from HEAD's files to another tree; returns blocking files
+  shift(T) {
+    const s = this.s, H = this.tree(this.headId()), bad = [], ch = [];
+    for (const p of new Set([...Object.keys(H), ...Object.keys(T)])) {
+      if (H[p] === T[p]) continue;
+      if ((s.work[p] !== H[p] && s.work[p] !== T[p]) || (s.index[p] !== H[p] && s.index[p] !== T[p])) bad.push(p); else ch.push(p);
+    }
+    if (bad.length) return bad;
+    for (const p of ch) for (const a of [s.work, s.index]) if (T[p] === undefined) delete a[p]; else a[p] = T[p];
+    return null;
+  }
+  merge3(b, o, t, name) {
+    const res = {}, conf = {};
+    for (const p of new Set([...Object.keys(b), ...Object.keys(o), ...Object.keys(t)])) {
+      let v;
+      if (o[p] === t[p] || t[p] === b[p]) v = o[p];
+      else if (o[p] === b[p]) v = t[p];
+      else conf[p] = v = `<<<<<<< HEAD\n${o[p] || ''}\n=======\n${t[p] || ''}\n>>>>>>> ${name}`;
+      if (v !== undefined) res[p] = v;
+    }
+    return { res, conf };
+  }
+  blocked(bad, what) {
+    throw `error: Your local changes to the following files would be overwritten by ${what}:\n\t${bad.join('\n\t')}\nPlease commit your changes or stash them before you ${what === 'merge' ? 'merge' : 'switch branches'}.\nAborting`;
+  }
+  names(id) {
+    const s = this.s, o = [];
+    if (this.headId() === id) o.push(s.head.ref ? 'HEAD -> ' + s.head.ref : 'HEAD');
+    for (const b in s.branches) if (s.branches[b] === id && b !== s.head.ref) o.push(b);
+    for (const b in s.tracking) if (s.tracking[b] === id) o.push(b);
+    for (const t in s.tags) if (s.tags[t] === id) o.push('tag: ' + t);
+    return o.length ? ` (${o.join(', ')})` : '';
+  }
+  diffText(a, b) {
+    const out = [];
+    for (const p of [...new Set([...Object.keys(a), ...Object.keys(b)])].sort()) {
+      if (a[p] === b[p]) continue;
+      out.push(`diff --git a/${p} b/${p}`);
+      const x = a[p] === undefined ? [] : a[p].split('\n'), y = b[p] === undefined ? [] : b[p].split('\n');
+      x.filter(l => !y.includes(l)).forEach(l => out.push('-' + l));
+      y.filter(l => !x.includes(l)).forEach(l => out.push('+' + l));
+    }
+    return out.join('\n');
+  }
+  count(a, b) { const n = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(p => a[p] !== b[p]).length; return ` ${n} file${n === 1 ? '' : 's'} changed`; }
+  // ---------- set-up helpers for levels ----------
+  write(p, t) { this.s.work[p] = t; return this; }
+  save(msg, files) { for (const p in files) { this.s.work[p] = files[p]; this.s.index[p] = files[p]; } return this.must(`git commit -m "${msg}"`); }
+  must(...cmds) { for (const c of cmds) { const r = this.run(c); if (r.err) throw new Error(c + ' → ' + r.out); } return this; }
+  link(url) { this.s.remote = { url: url || 'https://github.com/you/railway.git', branches: {}, tags: {} }; this.s.linked = true; return this; }
+  mate(branch, msg, files) {
+    const r = this.s.remote, p = r.branches[branch];
+    r.branches[branch] = this.mk(msg, [p], { ...this.s.commits[p].tree, ...files }, true); return this;
+  }
+  // ---------- running commands ----------
+  run(line) {
+    const before = JSON.stringify(this.s);
+    let out = '', err = false;
+    try {
+      for (const part of line.split('&&')) { const r = this.one(part.trim()); if (r) out += (out ? '\n' : '') + r; }
+    } catch (e) {
+      if (typeof e !== 'string') throw e;
+      err = true; out += (out ? '\n' : '') + e;
+    }
+    const changed = JSON.stringify(this.s) !== before;
+    return { out, err, changed, git: /(^|&&\s*)git\s/.test(line) };
+  }
+  one(line) {
+    const s = this.s, w = (line.match(/"[^"]*"|'[^']*'|[^\s"']+(?:"[^"]*"|'[^']*')?/g) || []).map(t => /^(["']).*\1$/.test(t) ? t.slice(1, -1) : t.replace(/=(["'])(.*)\1$/, '=$2'));
+    const c = w.shift();
+    if (!c) return '';
+    if (c === 'ls') return Object.keys(s.work).filter(p => w.length || p[0] !== '.').sort().join('\n') || '';
+    if (c === 'pwd') return '/home/you/railway';
+    if (c === 'cat') { if (s.work[w[0]] === undefined) throw `cat: ${w[0] || ''}: No such file or directory`; return s.work[w[0]]; }
+    if (c === 'touch') { w.forEach(p => { if (s.work[p] === undefined) s.work[p] = ''; }); return ''; }
+    if (c === 'rm') { w.filter(p => p[0] !== '-').forEach(p => { if (s.work[p] === undefined) throw `rm: ${p}: No such file or directory`; delete s.work[p]; }); return ''; }
+    if (c === 'echo') {
+      const i = w.findIndex(t => t === '>' || t === '>>'); if (i < 0) return w.join(' ');
+      const p = w[i + 1], t = w.slice(0, i).join(' '); if (!p) throw 'Add a file name after >';
+      s.work[p] = w[i] === '>>' && s.work[p] ? s.work[p] + '\n' + t : t; return '';
+    }
+    if (c === 'help') return GitSim.HELP;
+    if (c !== 'git') throw `${c}: command not found\nMost commands here start with "git". Type help to see them all.`;
+    const cmd = w.shift();
+    if (!cmd || cmd === 'help' || cmd === '--help') return GitSim.HELP;
+    if (cmd === '--version' || cmd === 'version') return 'git version 2.98.0 (simulated)';
+    if (cmd === 'config') return '';
+    if (cmd === 'init') {
+      if (s.repo) return 'Reinitialized existing Git repository in /home/you/railway/.git/';
+      s.repo = true; return 'Initialized empty Git repository in /home/you/railway/.git/';
+    }
+    if (cmd === 'clone') throw 'This practice folder is already set up, so clone is not needed here.';
+    const f = this['c_' + cmd.replace(/-/g, '_')];
+    if (!f) throw `git: '${cmd}' is not a git command this simulator knows.\nType help to see the ones it does.`;
+    if (!s.repo) throw 'fatal: not a git repository (or any of the parent directories): .git';
+    return f.call(this, w);
+  }
+  need(x) { const id = this.rev(x); if (!id) throw `fatal: bad revision '${x}'`; return id; }
+  c_status(a) {
+    const s = this.s, f = this.files(), o = [], short = a.includes('-s') || a.includes('--short');
+    if (short) {
+      f.conflict.forEach(p => o.push('UU ' + p));
+      const m = {}; f.staged.forEach(([p, k]) => m[p] = (k === 'new file' ? 'A' : k[0].toUpperCase()) + ' '); f.changed.forEach(([p, k]) => m[p] = (m[p] || ' ')[0] + k[0].toUpperCase());
+      for (const p in m) o.push(m[p] + ' ' + p); f.untracked.forEach(p => o.push('?? ' + p)); return o.join('\n');
+    }
+    o.push(s.head.ref ? 'On branch ' + s.head.ref : 'HEAD detached at ' + s.head.at);
+    const up = s.upstream[s.head.ref];
+    if (up && s.tracking[up]) {
+      const L = this.reach(this.headId()), R = this.reach(s.tracking[up]);
+      const ah = [...L].filter(i => !R.has(i)).length, be = [...R].filter(i => !L.has(i)).length;
+      const c = n => `${n} commit${n === 1 ? '' : 's'}`;
+      o.push(ah && be ? `Your branch and '${up}' have diverged,\nand have ${ah} and ${be} different commits each, respectively.` : ah ? `Your branch is ahead of '${up}' by ${c(ah)}.` : be ? `Your branch is behind '${up}' by ${c(be)}, and can be fast-forwarded.` : `Your branch is up to date with '${up}'.`);
+    }
+    if (!this.headId()) o.push('\nNo commits yet');
+    if (s.merging) o.push(f.conflict.length ? 'You have unmerged paths.\n  (fix conflicts and run "git commit")' : 'All conflicts fixed but you are still merging.\n  (use "git commit" to conclude merge)');
+    const L = r => r.map(([p, k]) => `\t${k}:   ${p}`).join('\n');
+    if (f.staged.length) o.push('\nChanges to be committed:\n  (use "git restore --staged <file>..." to unstage)\n' + L(f.staged));
+    if (f.conflict.length) o.push('\nUnmerged paths:\n  (use "git add <file>..." to mark resolution)\n' + f.conflict.map(p => '\tboth modified:   ' + p).join('\n'));
+    if (f.changed.length) o.push('\nChanges not staged for commit:\n  (use "git add <file>..." to update what will be committed)\n  (use "git restore <file>..." to discard changes in working directory)\n' + L(f.changed));
+    if (f.untracked.length) o.push('\nUntracked files:\n  (use "git add <file>..." to include in what will be committed)\n' + f.untracked.map(p => '\t' + p).join('\n'));
+    if (!f.staged.length && !f.conflict.length) o.push(f.changed.length ? '\nno changes added to commit' : f.untracked.length ? '\nnothing added to commit but untracked files present' : 'nothing to commit, working tree clean');
+    return o.join('\n');
+  }
+  c_add(a) {
+    const s = this.s; if (!a.length) throw 'Nothing specified, nothing added.\nhint: Maybe you wanted to say \'git add .\'?';
+    const f = this.files(), all = [...f.changed.map(x => x[0]), ...f.untracked, ...f.conflict];
+    for (const p of a) {
+      let list = [p];
+      if (['.', '-A', '--all', '*'].includes(p)) list = all;
+      else if (p === '-u') list = f.changed.map(x => x[0]);
+      else if (p === '-p') throw 'The simulator adds whole files. On your computer, git add -p lets you choose change by change.';
+      else if (p[0] === '-') throw `error: unknown option '${p}'`;
+      else if (s.work[p] === undefined && s.index[p] === undefined) throw `fatal: pathspec '${p}' did not match any files`;
+      else if (this.ignored(p) && s.index[p] === undefined) throw `The following paths are ignored by one of your .gitignore files:\n${p}`;
+      for (const q of list) {
+        if (s.work[q] === undefined) delete s.index[q]; else s.index[q] = s.work[q];
+        if (s.merging) s.merging.conf = s.merging.conf.filter(x => x !== q);
+      }
+    }
+    return '';
+  }
+  c_commit(a) {
+    const s = this.s; let msg = null, all = false, amend = false, noedit = false, empty = false;
+    for (let i = 0; i < a.length; i++) {
+      const t = a[i];
+      if (t === '--amend') amend = true; else if (t === '--no-edit') noedit = true; else if (t === '--allow-empty') empty = true;
+      else if (t === '--all') all = true; else if (t.startsWith('--message=')) msg = t.slice(10);
+      else if (t === '--message') msg = a[++i];
+      else if (/^-[am]+$/.test(t)) { if (t.includes('a')) all = true; if (t.includes('m')) { msg = a[++i]; if (msg === undefined) throw "error: switch `m' requires a value"; } }
+      else throw `error: pathspec '${t}' did not match any file(s) known to git\nTip: put the whole message in quotes.`;
+    }
+    if (s.merging && s.merging.conf.length) throw 'error: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use \'git add <file>\'';
+    if (all) this.files().changed.forEach(([p]) => { if (s.work[p] === undefined) delete s.index[p]; else s.index[p] = s.work[p]; });
+    const h = this.headId(), H = this.tree(h);
+    if (amend) {
+      if (!h) throw 'fatal: You have nothing to amend.';
+      if (msg === null && !noedit) throw 'Real Git opens a text editor here. In the game, add -m "new message" or --no-edit.';
+      const o = s.commits[h], id = this.mk(msg === null ? o.msg : msg, o.parents, s.index);
+      this.move(id, 'commit (amend): ' + s.commits[id].msg);
+      return `[${s.head.ref || 'detached HEAD'} ${id}] ${s.commits[id].msg}\n${this.count(this.tree(o.parents[0]), s.index)}`;
+    }
+    if (!s.merging && !empty && JSON.stringify(Object.entries(H).sort()) === JSON.stringify(Object.entries(s.index).sort())) throw this.c_status([]);
+    if (msg === null && s.merging) msg = s.merging.msg;
+    if (msg === null) throw 'Real Git opens a text editor here. In the game, add a message: git commit -m "What you did"';
+    if (!msg.trim()) throw 'Aborting commit due to empty commit message.';
+    const id = this.mk(msg, [h, s.merging && s.merging.id].filter(Boolean), s.index);
+    this.move(id, (s.merging ? 'commit (merge): ' : h ? 'commit: ' : 'commit (initial): ') + msg); s.merging = null;
+    return `[${s.head.ref || 'detached HEAD'}${h ? '' : ' (root-commit)'} ${id}] ${msg}\n${this.count(H, s.index)}`;
+  }
+  c_log(a) {
+    const s = this.s, one = a.includes('--oneline'), g = a.includes('--graph'); let n = 99;
+    a.forEach((t, i) => { if (/^-\d+$/.test(t)) n = +t.slice(1); if (t === '-n') n = +a[i + 1]; });
+    const from = a.includes('--all') ? [...Object.values(s.branches), ...Object.values(s.tracking), ...Object.values(s.tags), this.headId()] : [a.filter(t => t[0] !== '-' && !/^\d+$/.test(t)).map(t => this.need(t))[0] || this.headId()];
+    if (!from.filter(Boolean).length) throw `fatal: your current branch '${s.head.ref}' does not have any commits yet`;
+    return [...this.reach(from)].map(i => s.commits[i]).sort((x, y) => y.n - x.n).slice(0, n).map(c => one || g ? `${g ? '* ' : ''}${c.id}${this.names(c.id)} ${c.msg}` : `commit ${c.id}${this.names(c.id)}\nAuthor: ${c.by}\n\n    ${c.msg}\n`).join('\n');
+  }
+  c_diff(a) {
+    const s = this.s, H = this.tree(this.headId()), r = a.filter(t => t[0] !== '-');
+    if (a.includes('--staged') || a.includes('--cached')) return this.diffText(H, s.index);
+    let m = r[0] && r[0].match(/^(.+?)\.\.\.?(.+)$/);
+    if (m) r.splice(0, 1, m[1], m[2]);
+    if (r.length === 2) return this.diffText(this.tree(this.need(r[0])), this.tree(this.need(r[1])));
+    const W = {}; for (const p in s.index) if (s.work[p] !== undefined) W[p] = s.work[p];
+    if (r.length === 1 && this.rev(r[0])) return this.diffText(this.tree(this.rev(r[0])), W);
+    const pick = o => r.length ? Object.fromEntries(Object.entries(o).filter(([p]) => p === r[0])) : o;
+    return this.diffText(pick(s.index), pick(W));
+  }
+  c_show(a) {
+    const s = this.s, id = this.need(a[0] || 'HEAD'), c = s.commits[id];
+    return `commit ${id}${this.names(id)}\nAuthor: ${c.by}\n\n    ${c.msg}\n\n${this.diffText(this.tree(c.parents[0]), c.tree)}`;
+  }
+  c_branch(a) {
+    const s = this.s, r = a.filter(t => t[0] !== '-');
+    if (a.includes('-d') || a.includes('-D') || a.includes('--delete')) {
+      if (!r.length) throw 'fatal: branch name required';
+      return r.map(b => {
+        if (!s.branches[b]) throw `error: branch '${b}' not found`;
+        if (b === s.head.ref) throw `error: cannot delete branch '${b}' used by worktree at '/home/you/railway'`;
+        if (!a.includes('-D') && !this.isAnc(s.branches[b], this.headId())) throw `error: the branch '${b}' is not fully merged\nhint: If you are sure you want to delete it, run 'git branch -D ${b}'`;
+        const id = s.branches[b]; delete s.branches[b]; delete s.upstream[b]; return `Deleted branch ${b} (was ${id}).`;
+      }).join('\n');
+    }
+    if (a.includes('-m') || a.includes('-M')) {
+      const to = r.pop(), from = r.pop() || s.head.ref; if (!to) throw 'fatal: branch name required';
+      if (s.branches[from]) { const id = s.branches[from]; delete s.branches[from]; s.branches[to] = id; }
+      if (s.upstream[from]) { s.upstream[to] = s.upstream[from]; delete s.upstream[from]; }
+      if (s.head.ref === from) s.head.ref = to; return '';
+    }
+    if (r.length) { this.newBranch(r[0], r[1]); return ''; }
+    const o = Object.keys(s.branches).sort().map(b => (b === s.head.ref ? '* ' : '  ') + b);
+    if (!s.head.ref) o.unshift(`* (HEAD detached at ${s.head.at})`);
+    if (a.includes('-a') || a.includes('-r')) Object.keys(s.tracking).forEach(b => o.push('  remotes/' + b));
+    return o.join('\n');
+  }
+  newBranch(b, at) {
+    const s = this.s;
+    if (!/^[\w][\w./-]*$/.test(b)) throw `fatal: '${b}' is not a valid branch name`;
+    if (s.branches[b]) throw `fatal: a branch named '${b}' already exists`;
+    const id = at ? this.need(at) : this.headId();
+    if (!id) throw `fatal: not a valid object name: '${s.head.ref}'\nMake a first commit before you branch.`;
+    s.branches[b] = id;
+  }
+  go(name, detach) {
+    const s = this.s, was = s.head.ref || s.head.at;
+    if (s.merging) throw 'error: you need to resolve your current index first\nFinish the merge, or cancel it with git merge --abort.';
+    let id = s.branches[name], made = '';
+    if (!id && !detach && s.tracking['origin/' + name]) { s.branches[name] = id = s.tracking['origin/' + name]; s.upstream[name] = 'origin/' + name; made = `branch '${name}' set up to track 'origin/${name}'.\n`; }
+    if (!id || detach) {
+      id = this.rev(name);
+      if (!id) throw `fatal: invalid reference: ${name}`;
+      if (!detach) throw `fatal: a branch is expected, got commit '${name}'\nhint: If you want to detach HEAD at the commit, try again with the --detach option.`;
+    }
+    if (!detach && name === s.head.ref) return `Already on '${name}'`;
+    const bad = this.shift(this.tree(id)); if (bad) this.blocked(bad, 'checkout');
+    s.head = detach ? { at: id } : { ref: name }; s.prev = was;
+    s.reflog.unshift({ id, why: `checkout: moving from ${was} to ${name}` });
+    return made + (detach ? `HEAD is now at ${id} ${s.commits[id].msg}` : `Switched to branch '${name}'`);
+  }
+  c_switch(a) {
+    const s = this.s, r = a.filter(t => t[0] !== '-' || t === '-');
+    if (a.includes('-c') || a.includes('-C') || a.includes('--create')) {
+      if (!r[0]) throw "error: switch `c' requires a value";
+      if (!this.headId() && !r[1]) { s.head = { ref: r[0] }; return `Switched to a new branch '${r[0]}'`; }
+      this.newBranch(r[0], r[1]); this.go(r[0]); return `Switched to a new branch '${r[0]}'`;
+    }
+    if (!r[0]) throw 'fatal: missing branch or commit argument';
+    const t = r[0] === '-' ? s.prev : r[0]; if (!t) throw 'fatal: invalid reference: @{-1}';
+    return this.go(t, a.includes('--detach') || a.includes('-d'));
+  }
+  c_checkout(a) {
+    if (a.includes('-b')) return this.c_switch(a.map(t => t === '-b' ? '-c' : t));
+    if (a.includes('--')) return this.c_restore(a.slice(a.indexOf('--') + 1));
+    const t = a[0] === '-' ? this.s.prev : a[0]; if (!t) throw 'Name a branch, for example: git checkout main';
+    if (this.s.branches[t] || this.s.tracking['origin/' + t]) return this.go(t);
+    if (this.rev(t)) return this.go(t, true);
+    if (this.s.index[t] !== undefined) return this.c_restore([t]);
+    throw `error: pathspec '${t}' did not match any file(s) known to git`;
+  }
+  c_restore(a) {
+    const s = this.s; let src = null; const st = a.includes('--staged') || a.includes('-S'), wt = a.includes('--worktree') || a.includes('-W') || !st, r = [];
+    a.forEach((t, i) => { if (t.startsWith('--source=')) src = t.slice(9); else if (t === '-s' || t === '--source') src = a[i + 1]; else if (t[0] !== '-' && a[i - 1] !== '-s' && a[i - 1] !== '--source') r.push(t); });
+    if (!r.length) throw 'fatal: you must specify path(s) to restore';
+    const T = src ? this.tree(this.need(src)) : st ? this.tree(this.headId()) : { ...s.index };
+    const list = r[0] === '.' ? Object.keys({ ...T, ...s.index }) : r;
+    for (const p of list) {
+      if (T[p] === undefined && s.index[p] === undefined) throw `error: pathspec '${p}' did not match any file(s) known to git`;
+      for (const [on, o] of [[st, s.index], [wt, s.work]]) if (on) { if (T[p] === undefined) delete o[p]; else o[p] = T[p]; }
+    }
+    return '';
+  }
+  c_reset(a) {
+    const s = this.s, r = a.filter(t => t[0] !== '-'), mode = a.includes('--hard') ? 'hard' : a.includes('--soft') ? 'soft' : 'mixed';
+    if (r[0] && !this.rev(r[0]) && (s.index[r[0]] !== undefined || r[0] === '.')) return this.c_restore(['--staged', ...r]);
+    if (r[0] === 'HEAD' && r[1]) return this.c_restore(['--staged', r[1]]);
+    const id = this.need(r[0] || 'HEAD'), T = this.tree(id);
+    if (mode === 'hard') { for (const p in { ...s.index, ...this.tree(this.headId()) }) if (T[p] === undefined) delete s.work[p]; Object.assign(s.work, T); }
+    if (mode !== 'soft') { s.index = { ...T }; s.merging = null; }
+    if (id !== this.headId()) this.move(id, 'reset: moving to ' + (r[0] || 'HEAD'));
+    return mode === 'hard' ? `HEAD is now at ${id} ${s.commits[id].msg}` : '';
+  }
+  c_merge(a) {
+    const s = this.s, r = a.filter((t, i) => t[0] !== '-' && a[i - 1] !== '-m');
+    if (a.includes('--abort')) {
+      if (!s.merging) throw 'fatal: There is no merge to abort (MERGE_HEAD missing).';
+      const H = this.tree(this.headId()); for (const p in s.index) if (H[p] === undefined) delete s.work[p];
+      Object.assign(s.work, H); s.index = { ...H }; s.merging = null; return '';
+    }
+    if (a.includes('--continue')) return this.c_commit([]);
+    if (s.merging) throw 'fatal: You have not concluded your merge (MERGE_HEAD exists).';
+    if (!r[0]) throw 'fatal: No remote for the current branch.\nName a branch, for example: git merge express';
+    const t = this.rev(r[0]); if (!t) throw `merge: ${r[0]} - not something we can merge`;
+    const h = this.headId(), m = a.indexOf('-m');
+    if (this.isAnc(t, h)) return 'Already up to date.';
+    if (this.isAnc(h, t) && !a.includes('--no-ff')) {
+      const bad = this.shift(this.tree(t)); if (bad) this.blocked(bad, 'merge');
+      const H = this.tree(h); this.move(t, `merge ${r[0]}: Fast-forward`); return `Updating ${h}..${t}\nFast-forward\n${this.count(H, this.tree(t))}`;
+    }
+    if (a.includes('--ff-only')) throw 'fatal: Not possible to fast-forward, aborting.';
+    if (this.files().staged.length) this.blocked(this.files().staged.map(x => x[0]), 'merge');
+    const { res, conf } = this.merge3(this.tree(this.base(h, t)), this.tree(h), this.tree(t), r[0]);
+    const bad = this.shift(res); if (bad) this.blocked(bad, 'merge');
+    const into = s.head.ref && s.head.ref !== 'main' ? ` into ${s.head.ref}` : '';
+    const msg = m >= 0 ? a[m + 1] : `Merge ${s.tracking[r[0]] ? 'remote-tracking ' : ''}branch '${r[0]}'${into}`, cs = Object.keys(conf);
+    if (cs.length) {
+      s.merging = { id: t, msg, conf: cs };
+      throw cs.map(p => `Auto-merging ${p}\nCONFLICT (content): Merge conflict in ${p}`).join('\n') + '\nAutomatic merge failed; fix conflicts and then commit the result.';
+    }
+    this.move(this.mk(msg, [h, t], res), `merge ${r[0]}: Merge made by the 'ort' strategy.`);
+    return `Merge made by the 'ort' strategy.\n${this.count(this.tree(h), res)}`;
+  }
+  replay(id, onto, inverse) {
+    const c = this.s.commits[id], P = this.tree(c.parents[0]);
+    return inverse ? this.merge3(c.tree, this.tree(onto), P, 'parent of ' + id) : this.merge3(P, this.tree(onto), c.tree, id);
+  }
+  c_revert(a) { return this.pick(a, true); }
+  c_cherry_pick(a) { return this.pick(a, false); }
+  pick(a, inv) {
+    const s = this.s, r = a.filter(t => t[0] !== '-'), nm = inv ? 'revert' : 'cherry-pick';
+    if (!r.length) throw `usage: git ${nm} <commit>`;
+    const out = [];
+    for (const x of r) {
+      const id = this.need(x), c = s.commits[id];
+      if (c.parents.length > 1) throw `error: commit ${id} is a merge but no -m option was given.`;
+      if (this.files().staged.length) throw `error: your local changes would be overwritten by ${nm}.`;
+      const { res, conf } = this.replay(id, this.headId(), inv);
+      if (Object.keys(conf).length) throw `CONFLICT (content): Merge conflict in ${Object.keys(conf)[0]}\nReal Git would pause here for you to fix it. The simulator has cancelled the ${nm}; nothing changed.`;
+      const bad = this.shift(res); if (bad) this.blocked(bad, 'merge');
+      const msg = inv ? `Revert "${c.msg}"` : c.msg, n = this.mk(msg, [this.headId()], res);
+      this.move(n, `${nm}: ${msg}`); out.push(`[${s.head.ref || 'detached HEAD'} ${n}] ${msg}`);
+    }
+    return out.join('\n');
+  }
+  c_rebase(a) {
+    const s = this.s, r = a.filter(t => t[0] !== '-');
+    if (a.includes('-i')) throw 'Real Git opens a to-do list in your editor for -i. Read the interactive rebase lesson and try it on your computer.';
+    if (a.includes('--abort') || a.includes('--continue')) throw 'fatal: no rebase in progress';
+    if (!r[0]) throw 'Name a branch, for example: git rebase main';
+    if (!this.clean()) throw 'error: cannot rebase: You have unstaged changes.\nerror: Please commit or stash them.';
+    const t = this.need(r[0]), h = this.headId();
+    if (this.isAnc(t, h)) return `Current branch ${s.head.ref || 'HEAD'} is up to date.`;
+    const T = this.reach(t), list = [...this.reach(h)].filter(i => !T.has(i)).map(i => s.commits[i]).filter(c => c.parents.length < 2).sort((x, y) => x.n - y.n);
+    let on = t; const plan = [];
+    // dry run first, so a conflict leaves everything untouched
+    let cur = this.tree(t);
+    for (const c of list) {
+      const { res, conf } = this.merge3(this.tree(c.parents[0]), cur, c.tree, c.id);
+      if (Object.keys(conf).length) throw `CONFLICT (content): Merge conflict in ${Object.keys(conf)[0]}\nReal Git would pause here for you to fix it. The simulator has cancelled the rebase; nothing changed.`;
+      if (JSON.stringify(Object.entries(res).sort()) !== JSON.stringify(Object.entries(cur).sort())) plan.push([c.msg, res]);
+      cur = res;
+    }
+    const bad = this.shift(cur); if (bad) this.blocked(bad, 'merge');
+    for (const [msg, tree] of plan) on = this.mk(msg, [on], tree);
+    this.move(on, `rebase (finish): returning to refs/heads/${s.head.ref}`);
+    return `Successfully rebased and updated ${s.head.ref ? 'refs/heads/' + s.head.ref : 'detached HEAD'}.`;
+  }
+  c_stash(a) {
+    const s = this.s, k = a[0] && a[0][0] !== '-' ? a[0] : 'push';
+    const show = (x, i) => `stash@{${i}}: ${x.msg ? `On ${x.on}: ${x.msg}` : `WIP on ${x.on}: ${x.at} ${s.commits[x.at].msg}`}`;
+    if (k === 'list') return s.stash.map(show).join('\n');
+    if (k === 'drop') { if (!s.stash.length) throw 'No stash entries found.'; s.stash.shift(); return 'Dropped refs/stash@{0}'; }
+    const h = this.headId(), H = this.tree(h);
+    if (k === 'pop' || k === 'apply') {
+      const x = s.stash[0]; if (!x) throw 'No stash entries found.';
+      for (const p in x.files) {
+        if (s.work[p] !== H[p]) this.blocked([p], 'merge');
+        if (H[p] !== x.base[p]) throw `CONFLICT (content): Merge conflict in ${p}\nThis file changed since you stashed it. The simulator has left your stash in place.`;
+      }
+      for (const p in x.files) { if (x.files[p] === null) delete s.work[p]; else s.work[p] = x.files[p]; if (H[p] === undefined && !x.un.includes(p)) s.index[p] = x.files[p]; }
+      if (k === 'pop') s.stash.shift();
+      return this.c_status([]) + (k === 'pop' ? '\nDropped refs/stash@{0}' : '');
+    }
+    if (k !== 'push') throw `fatal: subcommand wasn't specified; 'push' can't be assumed due to unexpected token '${k}'`;
+    if (!h) throw 'You do not have the initial commit yet';
+    const f = this.files(), un = a.includes('-u') || a.includes('--include-untracked') ? f.untracked : [];
+    const ps = [...new Set([...f.staged.map(x => x[0]), ...f.changed.map(x => x[0]), ...un])];
+    if (!ps.length) return 'No local changes to save';
+    const x = { files: {}, base: {}, un, on: s.head.ref || '(no branch)', at: h, msg: a.includes('-m') ? a[a.indexOf('-m') + 1] : '' };
+    for (const p of ps) {
+      x.files[p] = s.work[p] === undefined ? null : s.work[p]; if (H[p] !== undefined) x.base[p] = H[p];
+      for (const o of [s.work, s.index]) if (H[p] === undefined) delete o[p]; else o[p] = H[p];
+    }
+    s.stash.unshift(x); return 'Saved working directory and index state ' + show(x, 0).replace(/^stash@\{0\}: /, '');
+  }
+  c_tag(a) {
+    const s = this.s, r = a.filter((t, i) => t[0] !== '-' && a[i - 1] !== '-m');
+    if (a.includes('-d')) { if (!s.tags[r[0]]) throw `error: tag '${r[0]}' not found.`; const i = s.tags[r[0]]; delete s.tags[r[0]]; return `Deleted tag '${r[0]}' (was ${i})`; }
+    if (!r.length) return Object.keys(s.tags).sort().join('\n');
+    if (s.tags[r[0]]) throw `fatal: tag '${r[0]}' already exists`;
+    if (a.includes('-a') && !a.includes('-m')) throw 'Real Git opens a text editor here. In the game, add -m "message".';
+    const id = this.need(r[1] || 'HEAD'); s.tags[r[0]] = id; return '';
+  }
+  c_reflog() { return this.s.reflog.map((r, i) => `${r.id} HEAD@{${i}}: ${r.why}`).join('\n'); }
+  c_remote(a) {
+    const s = this.s;
+    if (a[0] === 'add') {
+      if (!a[1] || !a[2]) throw 'usage: git remote add <name> <url>';
+      if (a[1] !== 'origin') throw 'The simulator only supports a remote called origin.';
+      if (s.linked) throw 'error: remote origin already exists.';
+      if (!s.remote) s.remote = { url: a[2], branches: {}, tags: {} }; s.remote.url = a[2]; s.linked = true; return '';
+    }
+    if (a[0] === 'remove' || a[0] === 'rm') { s.linked = false; s.tracking = {}; s.upstream = {}; return ''; }
+    return !s.linked ? '' : a[0] === '-v' ? `origin\t${s.remote.url} (fetch)\norigin\t${s.remote.url} (push)` : 'origin';
+  }
+  wire(name) { if (!this.s.linked || (name && name !== 'origin')) throw `fatal: '${name || 'origin'}' does not appear to be a git repository\nfatal: Could not read from remote repository.`; }
+  c_fetch(a) {
+    const s = this.s; this.wire(a.filter(t => t[0] !== '-')[0]); const o = [];
+    for (const b in s.remote.branches) {
+      const id = s.remote.branches[b], k = 'origin/' + b, old = s.tracking[k];
+      if (old === id) continue;
+      this.reach(id).forEach(i => s.local[i] = 1); s.tracking[k] = id;
+      o.push(old ? `   ${old}..${id}  ${b} -> ${k}` : ` * [new branch]      ${b} -> ${k}`);
+    }
+    if (a.includes('--prune') || a.includes('-p')) for (const k in s.tracking) if (!s.remote.branches[k.slice(7)]) { delete s.tracking[k]; o.push(` - [deleted]         (none) -> ${k}`); }
+    for (const t in s.remote.tags) if (!s.tags[t]) { s.tags[t] = s.remote.tags[t]; o.push(` * [new tag]         ${t} -> ${t}`); }
+    return o.length ? `From ${s.remote.url.replace(/\.git$/, '')}\n${o.join('\n')}` : '';
+  }
+  c_pull(a) {
+    const s = this.s, r = a.filter(t => t[0] !== '-'); this.wire(r[0]);
+    const f = this.c_fetch([]), up = r[1] ? 'origin/' + r[1] : s.upstream[s.head.ref], pre = f ? f + '\n' : '';
+    if (!up || !s.tracking[up]) throw pre + 'There is no tracking information for the current branch.\nPlease specify which branch you want to merge with, for example: git pull origin main';
+    const h = this.headId(), t = s.tracking[up];
+    if (this.isAnc(t, h)) return pre + 'Already up to date.';
+    if (this.isAnc(h, t)) return pre + this.c_merge([up]);
+    try {
+      if (a.includes('--rebase') || a.includes('-r')) return pre + this.c_rebase([up]);
+      if (a.includes('--no-rebase')) return pre + this.c_merge([up, '-m', `Merge branch '${up.slice(7)}' of ${s.remote.url.replace(/\.git$/, '')}`]);
+    } catch (e) { throw typeof e === 'string' ? pre + e : e; }
+    throw pre + 'hint: You have divergent branches and need to specify how to reconcile them.\nhint:   git pull --rebase       # put your commits on top\nhint:   git pull --no-rebase    # join them with a merge commit\nfatal: Need to specify how to reconcile divergent branches.';
+  }
+  c_push(a) {
+    const s = this.s, r = a.filter(t => t[0] !== '-'); this.wire(r[0]);
+    const to = `To ${s.remote.url}`, force = a.includes('--force') || a.includes('-f') || a.includes('--force-with-lease');
+    if (a.includes('--delete') || a.includes('-d')) { const b = r[1]; if (!s.remote.branches[b]) throw `error: unable to delete '${b}': remote ref does not exist`; delete s.remote.branches[b]; delete s.tracking['origin/' + b]; return `${to}\n - [deleted]         ${b}`; }
+    if (a.includes('--tags')) { const n = Object.keys(s.tags).filter(t => !s.remote.tags[t]); n.forEach(t => s.remote.tags[t] = s.tags[t]); return n.length ? `${to}\n${n.map(t => ` * [new tag]         ${t} -> ${t}`).join('\n')}` : 'Everything up-to-date'; }
+    if (r[1] && s.tags[r[1]] && !s.branches[r[1]]) { if (s.remote.tags[r[1]]) return 'Everything up-to-date'; s.remote.tags[r[1]] = s.tags[r[1]]; return `${to}\n * [new tag]         ${r[1]} -> ${r[1]}`; }
+    const b = r[1] === 'HEAD' ? s.head.ref : r[1] || s.head.ref; if (!b) throw 'fatal: You are not currently on a branch.';
+    if (!s.branches[b]) throw `error: src refspec ${b} does not match any`;
+    const u = a.includes('-u') || a.includes('--set-upstream');
+    if (!r[1] && !s.upstream[b]) throw `fatal: The current branch ${b} has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin ${b}`;
+    const k = 'origin/' + b, old = s.remote.branches[b], id = s.branches[b];
+    if (old === id) { if (u) s.upstream[b] = k; return 'Everything up-to-date'; }
+    if (old && !this.isAnc(old, id)) {
+      if (!force) throw `${to}\n ! [rejected]        ${b} -> ${b} (${s.local[old] ? 'non-fast-forward' : 'fetch first'})\nerror: failed to push some refs to '${s.remote.url}'\nhint: The remote contains work that you do not have.\nhint: Get it first with git pull, then push again.`;
+      if (a.includes('--force-with-lease') && s.tracking[k] !== old) throw `${to}\n ! [rejected]        ${b} -> ${b} (stale info)\nerror: failed to push some refs`;
+    }
+    s.remote.branches[b] = id; s.tracking[k] = id; if (u) s.upstream[b] = k;
+    return `${to}\n${old ? `   ${old}..${id}  ${b} -> ${b}` : ` * [new branch]      ${b} -> ${b}`}${u ? `\nbranch '${b}' set up to track '${k}'.` : ''}`;
+  }
+}
+GitSim.HELP = `Commands this simulator knows
+
+Start     git init
+Look      git status, log, diff, show, reflog, branch
+Save      git add, commit
+Undo      git restore, reset, revert
+Branch    git switch, branch, merge, rebase, cherry-pick, stash, tag
+Share     git remote, fetch, pull, push
+Files     ls, cat <file>, touch <file>, rm <file>, echo "text" > <file>`;
+if (typeof module !== 'undefined') module.exports = GitSim;
+
+</script><script>
+/* Game levels. go: builds the start. sol: a solution within par. goals: [text, test(state, sim)]. {msg} in tiles becomes that commit's id. */
+const LEVELS = (() => {
+  const has = (g, id, p) => id && g.tree(id)[p] !== undefined;
+  const up = g => { g.must('git init'); g.save('Open Central station', { 'map.txt': 'Central' }); return g; };
+  const cid = (s, m) => (Object.values(s.commits).find(c => c.msg === m) || {}).id;
+  const URL = 'https://github.com/you/railway.git';
+  const shared = g => { up(g).link(); g.must('git push -u origin main'); return g; };
+  return [
+    { t: 'Open the line', l: 'first-commit', say: 'This folder is just a folder. Tell Git to start keeping its history.', learn: 'git init turns the folder you are in into a repository.', go: g => g.write('map.txt', 'Central'),
+      goals: [['The folder is a Git repository', s => s.repo]], tiles: ['git', 'init', 'start', 'status'], sol: ['git init'], hint: ['Every command begins with git. The second word is short for "initialize".'] },
+    { t: 'Your first station', l: 'first-commit', say: 'map.txt is ready. Load it into the staging area, then commit to build a station.', learn: 'git add chooses what goes in. git commit -m "message" saves it for good.', go: g => { g.must('git init'); g.write('map.txt', 'Central'); },
+      goals: [['map.txt is staged or already saved', s => s.index['map.txt'] !== undefined], ['A commit contains map.txt', (s, g) => has(g, g.headId(), 'map.txt')]], tiles: ['git', 'add', 'map.txt', 'commit', '-m', '"Add map"'], sol: ['git add map.txt', 'git commit -m "Add map"'], hint: ['First stage the file: git add map.txt', 'Then save it: git commit -m "Add map"'] },
+    { t: 'Load only what is ready', l: 'three-areas', say: 'You changed two files. timetable.txt is finished. notes.txt is a private scribble, so leave it out of the commit.', learn: 'Name a file after git add to stage just that one.', go: g => { up(g); g.write('timetable.txt', '09:00 Central').write('notes.txt', 'ask Ravi about lunch'); },
+      goals: [['The newest commit has timetable.txt', (s, g) => has(g, g.headId(), 'timetable.txt')], ['notes.txt is not in the commit', (s, g) => !has(g, g.headId(), 'notes.txt')]], tiles: ['git', 'add', '.', 'timetable.txt', 'notes.txt', 'commit', '-m', '"Add timetable"'], sol: ['git add timetable.txt', 'git commit -m "Add timetable"'], hint: ['The dot in git add . stages everything. That is too much here.', 'git add timetable.txt, then git commit -m "Add timetable"'] },
+    { t: 'Unload the wrong crate', l: 'undo-changes', say: 'Someone ran git add . and staged notes.txt by mistake. Take it out of staging without deleting it, then commit.', learn: 'git restore --staged <file> unstages a file. The file itself stays as it was.', go: g => { up(g); g.write('timetable.txt', '09:00 Central').write('notes.txt', 'ask Ravi about lunch'); g.must('git add .'); },
+      goals: [['notes.txt is still in the folder', s => s.work['notes.txt'] !== undefined], ['notes.txt is not staged', s => s.index['notes.txt'] === undefined], ['timetable.txt is committed', (s, g) => has(g, g.headId(), 'timetable.txt')]], tiles: ['git', 'restore', '--staged', 'notes.txt', 'timetable.txt', 'commit', '-m', '"Add timetable"', 'rm'], sol: ['git restore --staged notes.txt', 'git commit -m "Add timetable"'], hint: ['git status prints the exact command for unstaging a file.', 'git restore --staged notes.txt, then commit.'] },
+    { t: 'Undo the scribble', l: 'undo-changes', say: 'Someone scribbled over map.txt and nothing was staged. Bring back the last saved version.', learn: 'git restore <file> throws away unstaged edits. They cannot be recovered, so look at git diff first.', go: g => { up(g); g.write('map.txt', 'Centrallll ??? xx'); },
+      goals: [['map.txt says "Central" again', s => s.work['map.txt'] === 'Central'], ['The folder is clean', (s, g) => g.clean()]], tiles: ['git', 'restore', 'map.txt', 'diff', 'revert', 'status'], sol: ['git restore map.txt'], hint: ['Same command as last time, without --staged.'] },
+    { t: 'Repaint the sign', l: 'fix-commits', say: 'Your last commit message has a typo: "Add tikcets". Nobody else has seen it yet, so you can replace it.', learn: 'git commit --amend swaps the last commit for a corrected one with a new ID.', go: g => { up(g); g.save('Add tikcets', { 'tickets.txt': 'Single, Return' }); },
+      goals: [['The newest message is "Add tickets"', (s, g) => s.commits[g.headId()].msg === 'Add tickets'], ['Still only two commits on the line', (s, g) => g.reach(g.headId()).size === 2]], tiles: ['git', 'commit', '--amend', '-m', '"Add tickets"', 'add'], sol: ['git commit --amend -m "Add tickets"'], hint: ['git commit --amend -m "Add tickets"'] },
+    { t: 'Lay a second track', l: 'branches', say: 'You want to try an express service without disturbing main. Create a branch called express and move onto it.', learn: 'git switch -c <name> creates a branch and switches to it in one go.', go: g => { up(g); g.save('Add timetable', { 'timetable.txt': '09:00 Central' }); },
+      goals: [['A branch called express exists', s => !!s.branches.express], ['Your train is on express', s => s.head.ref === 'express']], tiles: ['git', 'switch', '-c', 'express', 'main', 'branch'], sol: ['git switch -c express'], hint: ['-c stands for create.'] },
+    { t: 'Work on the right track', l: 'branches', say: 'You wrote express.txt, but you are standing on main. Save it on the express branch, and leave main alone.', learn: 'Uncommitted files travel with you when you switch, as long as they do not clash.', go: g => { up(g); g.save('Add timetable', { 'timetable.txt': '09:00 Central' }); g.must('git branch express'); g.write('express.txt', 'Fast to the coast'); },
+      goals: [['express has express.txt', (s, g) => has(g, s.branches.express, 'express.txt')], ['main does not', (s, g) => !has(g, s.branches.main, 'express.txt')]], tiles: ['git', 'switch', 'express', 'main', 'add', 'express.txt', 'commit', '-m', '"Add express"'], sol: ['git switch express', 'git add express.txt', 'git commit -m "Add express"'], hint: ['Move first: git switch express', 'Then add and commit as usual.'] },
+    { t: 'Join the tracks', l: 'merging', say: 'The express work is finished. Bring it into main.', learn: 'Stand on the branch that should receive the work, then git merge <other>. If main has not moved, Git just slides it forward: a fast-forward.', go: g => { up(g); g.must('git switch -c express'); g.save('Add express', { 'express.txt': 'Fast' }); g.save('Add buffet car', { 'buffet.txt': 'Chai' }); },
+      goals: [['main has the express work', (s, g) => has(g, s.branches.main, 'buffet.txt')], ['Your train is on main', s => s.head.ref === 'main']], tiles: ['git', 'switch', 'main', 'express', 'merge', '-c'], sol: ['git switch main', 'git merge express'], hint: ['You are on express. Switch to main first.', 'Then git merge express'] },
+    { t: 'Join tracks that split', l: 'merging', say: 'This time main moved on while express was being built. Merge express, then remove the branch you no longer need.', learn: 'When both sides have new commits, Git makes a merge commit with two parents.', go: g => { up(g); g.must('git switch -c express'); g.save('Add express', { 'express.txt': 'Fast' }); g.must('git switch main'); g.save('Paint platform', { 'platform.txt': 'Blue' }); },
+      goals: [['main has a merge commit with both sides', (s, g) => has(g, s.branches.main, 'express.txt') && has(g, s.branches.main, 'platform.txt')], ['The express branch is deleted', s => !s.branches.express]], tiles: ['git', 'merge', 'express', 'branch', '-d', 'main', 'switch'], sol: ['git merge express', 'git branch -d express'], hint: ['You are already on main, so merge straight away.', 'git branch -d express removes a merged branch.'] },
+    { t: 'Two crews, one sign', l: 'conflicts', say: 'Both branches changed sign.txt. Merge express, then open sign.txt below and choose the final wording. Stage it and commit.', learn: 'A conflict is a question, not an error. Remove the <<<<<<<, ======= and >>>>>>> lines, keep the text you want, then add and commit.', go: g => { up(g); g.save('Add sign', { 'sign.txt': 'Welcome' }); g.must('git switch -c express'); g.save('Express sign', { 'sign.txt': 'Welcome to the express' }); g.must('git switch main'); g.save('Friendly sign', { 'sign.txt': 'Welcome, mind the gap' }); },
+      goals: [['express is merged into main', (s, g) => g.isAnc(cid(s, 'Express sign'), s.branches.main)], ['sign.txt has no conflict markers left', (s, g) => !s.merging && !/<<<<<<<|=======|>>>>>>>/.test(g.tree(s.branches.main)['sign.txt'])]], tiles: ['git', 'merge', 'express', 'add', 'sign.txt', 'commit', '-m', '"Merge express"', '--abort'], sol: ['git merge express', '!sign.txt=Welcome to the express, mind the gap', 'git add sign.txt', 'git commit -m "Merge express"'], hint: ['Start with git merge express. The conflict is expected.', 'Tap sign.txt under Working folder, keep the words you want, and save.', 'git add sign.txt, then git commit -m "Merge express"'] },
+    { t: 'Into the shed and back', l: 'stash', say: 'You are halfway through menu.txt on express when an urgent fix is needed. Put your work aside, merge hotfix into main, then come back and carry on.', learn: 'git stash puts unfinished changes on a shelf. git stash pop brings them back.', go: g => { up(g); g.save('Add menu', { 'menu.txt': 'Tea' }); g.must('git switch -c hotfix'); g.save('Fix signal', { 'signal.txt': 'Green' }); g.must('git switch main', 'git switch -c express'); g.save('Express menu', { 'menu.txt': 'Tea, Samosa' }); g.write('menu.txt', 'Tea, Samosa, half-writ'); },
+      goals: [['main has the signal fix', (s, g) => has(g, s.branches.main, 'signal.txt')], ['You are back on express', s => s.head.ref === 'express'], ['Your half-written menu is back', s => s.work['menu.txt'] === 'Tea, Samosa, half-writ']], tiles: ['git', 'stash', 'pop', 'switch', 'main', 'express', 'merge', 'hotfix'], sol: ['git stash', 'git switch main', 'git merge hotfix', 'git switch express', 'git stash pop'], hint: ['git stash clears your desk so you can switch.', 'Then: switch main, merge hotfix, switch express.', 'Finish with git stash pop.'] },
+    { t: 'Connect to head office', l: 'push', say: 'Your line only exists on this computer. Connect it to an empty GitHub repository and send it there.', learn: 'A remote is a saved address. -u remembers the link, so next time git push is enough.', go: g => { up(g); g.save('Add timetable', { 'timetable.txt': '09:00' }); g.s.remote = { url: '', branches: {}, tags: {} }; },
+      goals: [['origin is set up', s => s.linked], ['GitHub has your main branch', s => s.remote && s.remote.branches.main === s.branches.main], ['main tracks origin/main', s => s.upstream.main === 'origin/main']], tiles: ['git', 'remote', 'add', 'origin', URL, 'push', '-u', 'main'], sol: ['git remote add origin ' + URL, 'git push -u origin main'], hint: ['git remote add origin, followed by the address', 'git push -u origin main'] },
+    { t: 'Someone got there first', l: 'pull', say: 'You and Asha both committed. GitHub will reject your push until you have her work. Get it, then push.', learn: 'git pull --rebase downloads new commits and puts yours on top. --no-rebase joins them with a merge commit instead.', go: g => { shared(g); g.mate('main', 'Asha adds lamps', { 'lamps.txt': 'Bright' }); g.save('Add benches', { 'benches.txt': 'Oak' }); },
+      goals: [['You have Asha\'s lamps', (s, g) => has(g, s.branches.main, 'lamps.txt')], ['GitHub has your benches', (s, g) => has(g, s.remote.branches.main, 'benches.txt')]], tiles: ['git', 'pull', '--rebase', '--no-rebase', 'push', 'fetch', 'status'], sol: ['git pull --rebase', 'git push'], hint: ['Pushing first fails. Try it and read the message.', 'git pull --rebase, then git push'] },
+    { t: 'Undo in public', l: 'revert', say: 'You pushed "Close platform" and it was wrong. Others may already have it, so cancel it without rewriting history.', learn: 'git revert adds a new commit that does the opposite. It is the safe undo for shared work.', go: g => { shared(g); g.save('Close platform', { 'closed.txt': 'Shut' }); g.must('git push'); },
+      goals: [['closed.txt is gone from GitHub', (s, g) => !has(g, s.remote.branches.main, 'closed.txt')], ['The original commit is still in the history', (s, g) => g.reach(s.remote.branches.main).has(cid(s, 'Close platform'))]], tiles: ['git', 'revert', 'reset', '--hard', 'HEAD', 'push', '--force'], sol: ['git revert HEAD', 'git push'], hint: ['reset would rewrite history others have. Use revert.', 'git revert HEAD, then git push'] },
+    { t: 'Straighten the line', l: 'rebase', say: 'main moved while you worked on express. Replay your commits on top of main, then fast-forward main to include them.', learn: 'git rebase main copies your commits onto the tip of main. The copies have new IDs, so only do this with commits you have not shared.', go: g => { up(g); g.must('git switch -c express'); g.save('Add express', { 'express.txt': 'Fast' }); g.save('Add buffet car', { 'buffet.txt': 'Chai' }); g.must('git switch main'); g.save('Paint platform', { 'platform.txt': 'Blue' }); g.must('git switch express'); },
+      goals: [['main has all the work', (s, g) => has(g, s.branches.main, 'buffet.txt') && has(g, s.branches.main, 'platform.txt')], ['The history is one straight line', (s, g) => [...g.reach(s.branches.main)].every(i => s.commits[i].parents.length < 2)]], tiles: ['git', 'rebase', 'main', 'express', 'switch', 'merge'], sol: ['git rebase main', 'git switch main', 'git merge express'], hint: ['You are on express. git rebase main moves your work on top of main.', 'Then git switch main and git merge express.'] },
+    { t: 'Borrow one station', l: 'cherry-pick', say: 'The experiment branch is a mess, but its commit "Fix brakes" is needed on main today. Take only that one.', learn: 'git cherry-pick <id> copies one commit onto the branch you are on. Find the id with git log --oneline --all.', go: g => { up(g); g.must('git switch -c experiment'); g.save('Try jet engine', { 'jet.txt': 'Loud' }); g.save('Fix brakes', { 'brakes.txt': 'Good' }); g.save('Try wings', { 'wings.txt': 'No' }); g.must('git switch main'); },
+      goals: [['main has brakes.txt', (s, g) => has(g, s.branches.main, 'brakes.txt')], ['main has no jet engine or wings', (s, g) => !has(g, s.branches.main, 'jet.txt') && !has(g, s.branches.main, 'wings.txt')]], tiles: ['git', 'cherry-pick', '{Fix brakes}', '{Try wings}', 'merge', 'experiment', 'log', '--oneline', '--all'], sol: ['git cherry-pick {Fix brakes}'], hint: ['Each station on the map shows its id. Find "Fix brakes".'] },
+    { t: 'Opening day', l: 'tags', say: 'This is the version the public will ride. Mark it v1.0 and send the tag to GitHub.', learn: 'A tag is a name that never moves. Tags are not sent by a normal push, so push them by name.', go: g => { shared(g); g.save('Finish platforms', { 'platform.txt': 'Done' }); g.must('git push'); },
+      goals: [['The newest commit is tagged v1.0', (s, g) => s.tags['v1.0'] === s.branches.main], ['GitHub has the tag', s => !!s.remote.tags['v1.0']]], tiles: ['git', 'tag', '-a', 'v1.0', '-m', '"First release"', 'push', 'origin'], sol: ['git tag -a v1.0 -m "First release"', 'git push origin v1.0'], hint: ['git tag -a v1.0 -m "First release"', 'git push origin v1.0'] },
+    { t: 'The lost station', l: 'reflog', say: 'Someone ran git reset --hard and "Add tunnel" vanished. The commit still exists. Find it and put a branch back on it.', learn: 'git reflog lists everywhere HEAD has been. HEAD@{1} means "where I was one move ago".', go: g => { up(g); g.save('Add bridge', { 'bridge.txt': 'Steel' }); g.save('Add tunnel', { 'tunnel.txt': 'Long' }); g.must('git reset --hard HEAD~1'); },
+      goals: [['A branch contains "Add tunnel" again', (s, g) => Object.values(s.branches).some(b => g.tree(b)['tunnel.txt'] !== undefined)]], tiles: ['git', 'reflog', 'reset', '--hard', 'HEAD@{1}', 'HEAD~1', 'switch', '-c', 'rescue', '{Add tunnel}'], sol: ['git reset --hard HEAD@{1}'], hint: ['Run git reflog. The line HEAD@{1} is the lost commit.', 'git reset --hard HEAD@{1}, or git switch -c rescue with its id.'] },
+    { t: 'Run the whole railway', l: 'workflows', say: 'A full working day. Save tickets.txt on a new branch, push that branch to GitHub, merge it into main and push main.', learn: 'This is the daily loop of a professional: branch, commit, push, merge, push. On a team, a pull request sits between the push and the merge.', go: g => { shared(g); g.write('tickets.txt', 'Single, Return'); },
+      goals: [['A new branch with tickets.txt is on GitHub', (s, g) => Object.keys(s.remote.branches).some(b => b !== 'main' && has(g, s.remote.branches[b], 'tickets.txt'))], ['Your main has it', (s, g) => has(g, s.branches.main, 'tickets.txt')], ['GitHub\'s main has it', (s, g) => has(g, s.remote.branches.main, 'tickets.txt')]], tiles: ['git', 'switch', '-c', 'tickets', 'main', 'add', 'tickets.txt', 'commit', '-m', '"Add tickets"', 'push', '-u', 'origin', 'merge'], sol: ['git switch -c tickets', 'git add tickets.txt', 'git commit -m "Add tickets"', 'git push -u origin tickets', 'git switch main', 'git merge tickets', 'git push'], hint: ['Begin with git switch -c tickets', 'Add, commit, then git push -u origin tickets', 'git switch main, git merge tickets, git push'] }
+  ];
+})();
+if (typeof module !== 'undefined') module.exports = LEVELS;
+
+</script><script>
+/* Course content. z: stage index. id is also the page's #link. lv: matching game level (1-based). q.o[0] is always the right answer; the page shuffles. */
+const STAGES = [
+  { t: 'Start here', d: 'What Git is, setting it up, and your first saved versions.' },
+  { t: 'Undo anything', d: 'Fix mistakes calmly, before and after you commit.' },
+  { t: 'Branches', d: 'Work on several ideas at once and bring them together.' },
+  { t: 'GitHub and sharing', d: 'Back up online and work with other people.' },
+  { t: 'Professional teamwork', d: 'Clean history, reviews, releases and team workflows.' },
+  { t: 'Expert tools', d: 'Rescue work, hunt bugs, automate checks and see inside Git.' }
+];
+const LESSONS = [
+{ z: 0, id: 'what-is-git', t: 'What Git is and why people use it', b: `
+<p>You have probably seen a folder like this: <code>report.doc</code>, <code>report-final.doc</code>, <code>report-final-2-REAL.doc</code>. Git solves that problem. It keeps one folder and remembers every version of it that you choose to save.</p>
+<p>Each saved version is called a <b>commit</b>. A commit records what every file looked like, who saved it, when, and a short message saying why. You can go back to any commit, compare two of them, or work on a new idea without touching the version that works.</p>
+<h3>Git and GitHub are different things</h3>
+<ul><li><b>Git</b> is a free program on your computer. It works without the internet.</li><li><b>GitHub</b> is a website that stores copies of Git projects so people can share them. GitLab and Bitbucket do the same job.</li></ul>
+<h3>Three words to know</h3>
+<ul><li><b>Repository</b> (or repo): a folder that Git is tracking.</li><li><b>Commit</b>: one saved version.</li><li><b>Branch</b>: a line of commits. Most projects have a main one called <code>main</code>.</li></ul>
+<p>In the game, commits are stations, branches are tracks, and the train shows where you are now.</p>`,
+  q: { q: 'You have no internet. Can you still save commits?', o: ['Yes, Git runs on your own computer', 'No, commits are stored on GitHub', 'Only if you signed in earlier'], w: 'Commits are saved locally. You only need the internet to share them.' } },
+{ z: 0, id: 'terminal', t: 'The terminal in ten minutes', b: `
+<p>Git is easiest to learn by typing commands. The place you type them is called a terminal. On Windows, use <b>Git Bash</b>, which comes with Git. On a Mac, open <b>Terminal</b>. On Linux, open your terminal app.</p>
+<p>You are always "inside" one folder. These commands let you look around and move.</p>
+<pre>pwd              # which folder am I in?
+ls               # what files are here?
+ls -a            # the same, including hidden files
+mkdir railway    # make a folder called railway
+cd railway       # go into it
+cd ..            # go up one folder</pre>
+<p>Text after <code>#</code> is a note for you. The computer ignores it.</p>
+<h3>Three habits that save time</h3>
+<ul><li>Press <b>Tab</b> to finish a file name for you.</li><li>Press the <b>up arrow</b> to bring back your last command.</li><li>If a command opens a long page of text, press <b>q</b> to leave it.</li></ul>
+<h3>If you get stuck in a strange editor</h3>
+<p>Git sometimes opens an editor called Vim. To leave without saving, press <b>Esc</b>, type <code>:q!</code> and press Enter. The next lesson shows how to choose a friendlier editor.</p>`,
+  q: { q: 'Which command moves you into a folder called photos?', o: ['cd photos', 'ls photos', 'mkdir photos'], w: 'cd means "change directory". ls lists, and mkdir creates.' } },
+{ z: 0, id: 'install', t: 'Install Git and introduce yourself', b: `
+<h3>Install</h3>
+<ul><li><b>Windows</b>: download it from <a href="https://git-scm.com/install/">git-scm.com</a> and accept the suggested options, or run <code>winget install --id Git.Git -e</code>.</li><li><b>Mac</b>: run <code>xcode-select --install</code>, or <code>brew install git</code> if you use Homebrew.</li><li><b>Ubuntu or Debian</b>: run <code>sudo apt install git</code>. On Fedora, run <code>sudo dnf install git</code>.</li></ul>
+<pre>git --version</pre>
+<p>Any recent 2.x version suits this course. The newest when this was written is 2.98, from December 2026.</p>
+<h3>Set your name and email, once</h3>
+<p>Git writes these into every commit. Use the same email as your GitHub account so your work is linked to you. If you would rather keep it private, GitHub offers a "noreply" address in its email settings.</p>
+<pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+git config --global core.editor "code --wait"</pre>
+<p>The third line names your first branch <code>main</code>. Git 2.x still says <code>master</code> unless you set this; Git 3.0, planned for spring 2027, switches to <code>main</code>. The last line uses VS Code as the editor, so skip it if you don't have VS Code. Use <code>nano</code> for a simple one.</p>
+<pre>git config --list      # check your settings
+git help commit        # full manual for any command
+git commit -h          # short version</pre>
+<p>No computer today? The game on this page runs in your browser, so you can practise on a phone.</p>`,
+  q: { q: 'Why does Git ask for your name and email?', o: ['To label each commit with its author', 'To sign you in to GitHub', 'To send you a password'], w: 'They are only a label on your commits. Signing in to GitHub is separate.' } },
+{ z: 0, id: 'first-commit', t: 'Your first repository and commit', lv: 2, b: `
+<p>Make a folder, tell Git to track it, add a file and save it. This is the whole basic cycle.</p>
+<pre>mkdir railway
+cd railway
+git init
+echo "Central" > map.txt
+git status
+git add map.txt
+git commit -m "Add map"</pre>
+<ul><li><code>git init</code> creates a hidden <code>.git</code> folder. That is where all history lives. Delete it and the history is gone, so leave it alone.</li><li><code>git status</code> tells you what is going on and usually suggests the next command. Run it whenever you are unsure. It never changes anything.</li><li><code>git add</code> picks what goes into the next commit.</li><li><code>git commit -m</code> saves it with a message.</li></ul>
+<p>After the commit you will see something like <code>[main (root-commit) a1df6b4] Add map</code>. The short code is the commit's ID. Every commit has its own.</p>`,
+  q: { q: 'What is the right order?', o: ['git init, git add, git commit', 'git commit, git add, git init', 'git add, git init, git commit'], w: 'Create the repository once, then repeat add and commit for the rest of its life.' } },
+{ z: 0, id: 'three-areas', t: 'The three places a file can be', lv: 3, b: `
+<p>If you understand this page, most of Git will make sense. A file can be in three places:</p>
+<div class="areas"><div><b>Working folder</b>The files you see and edit</div><i>git add</i><div><b>Staging area</b>What the next commit will contain</div><i>git commit</i><div><b>Repository</b>Saved commits</div></div>
+<p>Why the middle step? Because you often change five things but want to save them as two tidy commits. Staging lets you choose.</p>
+<pre>git add map.txt            # stage one file
+git add map.txt menu.txt   # stage two
+git add .                  # stage everything in this folder
+git add -p                 # go through changes one by one</pre>
+<p>Git takes a copy at the moment you run <code>git add</code>. If you edit the file again, the new edit is not staged until you add it again.</p>
+<p>When you are sure about every change in files Git already knows, <code>git commit -am "message"</code> stages and commits together. It skips brand-new files.</p>`,
+  q: { q: 'You ran git add map.txt, then edited map.txt again, then committed. What was saved?', o: ['The version from when you ran git add', 'The newest version of the file', 'Nothing, because the file changed'], w: 'Staging takes a copy. Run git add again to include later edits.' } },
+{ z: 0, id: 'history', t: 'Read your history and compare', b: `
+<pre>git log                         # full details, newest first
+git log --oneline               # one line each
+git log --oneline --graph --all # every branch, drawn as lines
+git log -5                      # only the last five
+git log -p map.txt              # every change to one file
+git show a1df6b4                # one commit in full</pre>
+<h3>See what changed</h3>
+<pre>git diff                 # edits you have not staged
+git diff --staged        # what you are about to commit
+git diff main express    # between two branches</pre>
+<p>In a diff, lines starting with <code>-</code> were removed and lines starting with <code>+</code> were added. Read <code>git diff --staged</code> before every commit. It catches stray debugging lines and passwords.</p>
+<h3>Short ways to name a commit</h3>
+<ul><li><code>HEAD</code>: the commit you are on now</li><li><code>HEAD~1</code>: the one before it; <code>HEAD~3</code> is three back</li><li><code>a1df6b4</code>: a commit by the start of its ID</li></ul>
+<p>To search, use <code>git log --grep="ticket"</code> for messages, <code>git log -S "price"</code> for commits that added or removed some text, and <code>git blame map.txt</code> to see who last changed each line.</p>`,
+  q: { q: 'Which command shows exactly what your next commit will contain?', o: ['git diff --staged', 'git diff', 'git log'], w: 'Plain git diff shows only what you have not staged yet.' } },
+{ z: 0, id: 'messages', t: 'Commits other people can understand', b: `
+<p>You will read your own history months from now. Two habits make it useful.</p>
+<h3>One idea per commit</h3>
+<p>A commit should do one thing you could describe in a sentence. If you need "and" in the message, consider two commits. Small commits are easier to review and to undo.</p>
+<h3>A clear message</h3>
+<p>Write the first line as an instruction, in about 50 characters. If the reason is not obvious, leave a blank line and explain why.</p>
+<pre>Reject empty passwords at sign-up
+
+The form accepted a blank password, which created accounts
+nobody could sign in to. Check the length before saving.
+
+Fixes #142</pre>
+<div class="two"><div><b>Hard to use later</b><p>fixed stuff<br>update<br>asdf</p></div><div><b>Useful later</b><p>Fix crash when the cart is empty<br>Add Hindi translation<br>Remove unused login page</p></div></div>
+<p>Some teams use <b>Conventional Commits</b>, where messages start with a type: <code>feat: add search</code>, <code>fix: handle empty cart</code>, <code>docs: explain setup</code>. Tools can then write release notes automatically. Follow whatever your team already does.</p>`,
+  q: { q: 'Which message will help most in six months?', o: ['Fix crash when the cart is empty', 'Bug fix', 'Final changes, please work'], w: 'It says what changed and when the problem happened.' } },
+{ z: 0, id: 'gitignore', t: 'Keep files out with .gitignore', b: `
+<p>Some files should never be saved: passwords, downloaded libraries, build output, and clutter your system makes. List them in a file named <code>.gitignore</code> at the top of the project, and commit that file.</p>
+<pre># secrets
+.env
+
+# downloaded or generated
+node_modules/
+dist/
+*.log
+
+# system clutter
+.DS_Store
+Thumbs.db</pre>
+<ul><li><code>name/</code> ignores a folder</li><li><code>*.log</code> ignores every file ending in .log</li><li><code>!keep.log</code> makes an exception</li></ul>
+<p>Ignoring only affects files Git is not tracking yet. If you committed a file already, stop tracking it but keep it on disk:</p>
+<pre>git rm --cached .env
+git commit -m "Stop tracking .env"</pre>
+<p><b>Important:</b> the old commits still contain it. If it held a real password or key, treat it as leaked and change it. The security lesson covers this.</p>
+<p>GitHub keeps ready-made lists for most languages at <a href="https://github.com/github/gitignore">github.com/github/gitignore</a>.</p>`,
+  q: { q: 'You committed .env last week and add it to .gitignore today. Is the password safe?', o: ['No, it is still in the old commits, so change it', 'Yes, Git removes ignored files from history', 'Yes, once you commit .gitignore'], w: '.gitignore only affects files that are not tracked yet. History is unchanged.' } },
+
+{ z: 1, id: 'undo-changes', t: 'Undo edits you have not committed', lv: 5, b: `
+<p>Two situations, one command.</p>
+<h3>Throw away edits in a file</h3>
+<pre>git diff map.txt        # look first
+git restore map.txt     # back to the last staged or saved version</pre>
+<p>This is one of the few actions Git cannot undo, because those edits were never saved.</p>
+<h3>Unstage a file but keep the edits</h3>
+<pre>git restore --staged map.txt</pre>
+<h3>Bring back an older version of one file</h3>
+<pre>git restore --source=HEAD~2 map.txt</pre>
+<h3>Delete files Git is not tracking</h3>
+<pre>git clean -n     # list what would be deleted
+git clean -f     # really delete them</pre>
+<p>Always run <code>-n</code> first. In older tutorials you will see <code>git checkout -- map.txt</code> and <code>git reset HEAD map.txt</code>. They do the first two jobs and still work.</p>`,
+  q: { q: 'You staged the wrong file but want to keep your edits. What do you run?', o: ['git restore --staged file', 'git restore file', 'git clean -f'], w: 'Without --staged, restore would throw your edits away.' } },
+{ z: 1, id: 'fix-commits', t: 'Fix your last commit', lv: 6, b: `
+<p>You committed, then noticed a typo in the message or a file you forgot. If you have not pushed yet, replace the commit:</p>
+<pre>git commit --amend -m "Add tickets"    # new message</pre>
+<pre>git add forgotten.txt
+git commit --amend --no-edit           # same message, one more file</pre>
+<h3>Take back one or more commits</h3>
+<p><code>git reset</code> moves your branch to an earlier commit. The option decides what happens to your files.</p>
+<table><thead><tr><th>Command</th><th>Commit</th><th>Staging</th><th>Files</th></tr></thead><tbody>
+<tr><td><code>--soft HEAD~1</code></td><td>undone</td><td>kept</td><td>kept</td></tr>
+<tr><td><code>--mixed HEAD~1</code></td><td>undone</td><td>cleared</td><td>kept</td></tr>
+<tr><td><code>--hard HEAD~1</code></td><td>undone</td><td>cleared</td><td><b>erased</b></td></tr></tbody></table>
+<p><code>--mixed</code> is what you get if you don't say. Use <code>--soft</code> to redo a commit differently. Use <code>--hard</code> only when you are sure, since it also wipes uncommitted edits.</p>
+<p>Amend and reset both <b>rewrite history</b>. Use them on commits that exist only on your computer.</p>`,
+  q: { q: 'You want to undo the last commit but keep its changes staged. Which one?', o: ['git reset --soft HEAD~1', 'git reset --hard HEAD~1', 'git restore HEAD~1'], w: '--soft moves the branch and touches nothing else.' } },
+{ z: 1, id: 'revert', t: 'Undo a commit other people have', lv: 15, b: `
+<p>Once you have pushed a commit, colleagues may have built on it. Erasing it would break their copies. Instead, add a new commit that cancels it:</p>
+<pre>git log --oneline          # find the commit
+git revert a1df6b4
+git push</pre>
+<p>Git opens an editor with a ready-made message. Save and close it, or add <code>--no-edit</code> to skip it.</p>
+<p>To cancel a merge commit, tell Git which side to keep. <code>1</code> is the branch you merged into:</p>
+<pre>git revert -m 1 a1df6b4</pre>
+<h3>Which undo do I need?</h3>
+<table class="stack"><thead><tr><th>Situation</th><th>Use</th></tr></thead><tbody>
+<tr><td>Edited, not staged</td><td><code>git restore file</code></td></tr>
+<tr><td>Staged by mistake</td><td><code>git restore --staged file</code></td></tr>
+<tr><td>Bad commit, not pushed</td><td><code>git commit --amend</code> or <code>git reset</code></td></tr>
+<tr><td>Bad commit, pushed</td><td><code>git revert</code></td></tr>
+<tr><td>Lost a commit</td><td><code>git reflog</code></td></tr></tbody></table>`,
+  q: { q: 'A bug reached the shared main branch. What is the safest undo?', o: ['git revert the bad commit', 'git reset --hard and force-push', 'Delete the repository and start again'], w: 'Revert adds to history, so nobody else\'s copy breaks.' } },
+{ z: 1, id: 'time-travel', t: 'Visit an old version', b: `
+<p>To look around in an old commit without changing anything:</p>
+<pre>git switch --detach a1df6b4
+# look, run the program, take notes
+git switch main</pre>
+<p>Git says you are in <b>detached HEAD</b>. It sounds alarming but only means you are standing on a commit rather than on a branch. Commits you make here belong to no branch, so they are easy to lose. If you want to keep them, make a branch before you leave:</p>
+<pre>git switch -c my-experiment</pre>
+<p>To see one old file without moving at all:</p>
+<pre>git show a1df6b4:map.txt</pre>`,
+  q: { q: 'You see "detached HEAD". What does it mean?', o: ['You are on a commit, not on a branch', 'Your repository is damaged', 'You lost your last commit'], w: 'Run git switch main to go back, or git switch -c name to keep new work.' } },
+
+{ z: 2, id: 'branches', t: 'Branches: try ideas safely', lv: 7, b: `
+<p>A branch is a movable name pointing at a commit. When you commit, the name moves forward. Creating one is instant because no files are copied.</p>
+<pre>git branch                 # list; * marks where you are
+git switch -c express      # create and move to it
+git switch main            # go back
+git switch -               # jump to the previous branch
+git branch -d express      # delete a merged branch
+git branch -m new-name     # rename the current one</pre>
+<p><code>HEAD</code> means "where I am now". It normally points to a branch.</p>
+<h3>How professionals use them</h3>
+<ul><li><code>main</code> always works. Nobody experiments on it.</li><li>Each task gets its own short-lived branch.</li><li>Names describe the task: <code>fix/login-crash</code>, <code>feature/hindi-menu</code>.</li></ul>
+<p>Older guides use <code>git checkout -b express</code> and <code>git checkout main</code>. They do the same thing. <code>switch</code> is clearer because <code>checkout</code> has several unrelated jobs.</p>`,
+  q: { q: 'What does git switch -c express do?', o: ['Creates express and moves you to it', 'Copies the project to a folder called express', 'Merges express into main'], w: '-c is short for create.' } },
+{ z: 2, id: 'merging', t: 'Merge: bring work together', lv: 10, b: `
+<p>Stand on the branch that should <b>receive</b> the work, then name the other one.</p>
+<pre>git switch main
+git merge express</pre>
+<h3>Two things can happen</h3>
+<ul><li><b>Fast-forward</b>: main has not moved since express began, so Git slides main forward. No new commit.</li><li><b>Merge commit</b>: both branches have new commits, so Git combines them and makes a commit with two parents.</li></ul>
+<pre>git merge --no-ff express    # always make a merge commit
+git merge --ff-only express  # refuse unless it can fast-forward
+git merge --squash express   # stage all the work as one change, then commit</pre>
+<p>After merging, tidy up with <code>git branch -d express</code>. The small <code>-d</code> refuses to delete unmerged work, which protects you. Capital <code>-D</code> forces it.</p>`,
+  q: { q: 'You want express merged into main. Which branch should you be on?', o: ['main', 'express', 'It makes no difference'], w: 'Merge brings the named branch into the one you are standing on.' } },
+{ z: 2, id: 'conflicts', t: 'Solve merge conflicts without panic', lv: 11, b: `
+<p>If two branches changed the same lines, Git will not guess. It stops and marks the place:</p>
+<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Welcome, mind the gap
+=======
+Welcome to the express
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; express</pre>
+<p>The top part is yours. The bottom part is from the branch you are merging.</p>
+<ol><li>Run <code>git status</code> to see which files need you.</li><li>Open each one. Keep one side, or combine them, or write something new.</li><li>Delete all three marker lines.</li><li>Run the program or its tests. Text that merges is not always code that works.</li><li><code>git add sign.txt</code>, then <code>git commit</code>.</li></ol>
+<pre>git merge --abort     # changed your mind? go back to before</pre>
+<p>VS Code shows buttons to accept either side. For a clearer view that also shows the original text, turn on:</p>
+<pre>git config --global merge.conflictStyle zdiff3</pre>
+<p>To have fewer conflicts, keep branches short, bring in <code>main</code> often, and avoid reformatting whole files along with other changes.</p>`,
+  q: { q: 'You fixed the text in a conflicted file. What comes next?', o: ['git add the file, then git commit', 'git merge again', 'git push straight away'], w: 'Adding the file tells Git the conflict is solved.' } },
+{ z: 2, id: 'stash', t: 'Stash: set work aside', lv: 12, b: `
+<p>You are halfway through something and need to switch branches. If your edits clash with the other branch, Git refuses. Put them on a shelf:</p>
+<pre>git stash push -m "half-done menu"
+git switch main
+# do the urgent thing
+git switch express
+git stash pop</pre>
+<pre>git stash list       # what is on the shelf
+git stash -u         # include brand-new files too
+git stash apply      # bring back but keep a copy on the shelf
+git stash drop       # delete the newest entry</pre>
+<p>By default, stash leaves out files Git has never tracked. Add <code>-u</code> for those. Stashes are easy to forget, so for anything longer than an hour or two, commit to a branch instead.</p>`,
+  q: { q: 'What does git stash pop do?', o: ['Brings back the newest stash and removes it from the list', 'Deletes every stash', 'Commits the stash to main'], w: 'apply does the same but keeps the stash in the list.' } },
+
+{ z: 3, id: 'github-setup', t: 'Set up GitHub and sign in safely', b: `
+<p>Create a free account at <a href="https://github.com">github.com</a> and turn on two-factor sign-in. Then choose how Git proves who you are. Your account password will not work for this.</p>
+<h3>Easiest: GitHub's own tool</h3>
+<p>Install the <a href="https://cli.github.com">GitHub CLI</a>, then follow the prompts:</p>
+<pre>gh auth login</pre>
+<h3>Common at work: an SSH key</h3>
+<p>This is a pair of files. The private one stays on your computer. The public one goes to GitHub.</p>
+<pre>ssh-keygen -t ed25519 -C "you@example.com"
+cat ~/.ssh/id_ed25519.pub</pre>
+<p>Copy the line it prints, which ends with your email. On GitHub, go to Settings, then SSH and GPG keys, then New SSH key, and paste it. Test it:</p>
+<pre>ssh -T git@github.com</pre>
+<p>Never share the file without <code>.pub</code> at the end. That is the private half.</p>
+<h3>Two kinds of address</h3>
+<ul><li>HTTPS: <code>https://github.com/you/railway.git</code></li><li>SSH: <code>git@github.com:you/railway.git</code></li></ul>`,
+  q: { q: 'Which SSH file do you paste into GitHub?', o: ['The one ending in .pub', 'The one without an ending', 'Both of them'], w: 'pub means public. The other file must never leave your computer.' } },
+{ z: 3, id: 'push', t: 'Remotes, push and clone', lv: 13, b: `
+<p>A <b>remote</b> is a nickname for a copy of your repository somewhere else. The usual nickname is <code>origin</code>.</p>
+<h3>Put your project on GitHub</h3>
+<p>Create a new, empty repository on GitHub, without a README, then:</p>
+<pre>git remote add origin https://github.com/you/railway.git
+git push -u origin main</pre>
+<p><code>-u</code> links your branch to the one online. From then on, <code>git push</code> is enough.</p>
+<h3>Get a project that already exists</h3>
+<pre>git clone https://github.com/you/railway.git
+cd railway</pre>
+<p>Cloning brings the full history and sets up <code>origin</code> for you.</p>
+<pre>git remote -v                    # which addresses are saved?
+git push origin --delete old     # delete a branch online</pre>
+<p>Add a <code>README.md</code> that says what the project does and how to run it. It is the first thing visitors see.</p>`,
+  q: { q: 'What is origin?', o: ['The usual nickname for the online copy', 'The first commit in a project', 'Another name for the main branch'], w: 'It is just a name for an address. git remote -v shows it.' } },
+{ z: 3, id: 'pull', t: 'Fetch and pull: get other people\'s work', lv: 14, b: `
+<ul><li><code>git fetch</code> downloads new commits and changes nothing in your files. It is always safe.</li><li><code>git pull</code> fetches, then brings those commits into your branch.</li></ul>
+<pre>git fetch
+git log --oneline main..origin/main   # what is new online?
+git pull</pre>
+<p><code>origin/main</code> is your computer's memory of where main was online, the last time you fetched.</p>
+<h3>When a push is rejected</h3>
+<p>Someone pushed before you. Get their work, then try again:</p>
+<pre>git pull --rebase    # put my commits after theirs
+git push</pre>
+<p>If both sides have new commits and you have not said how to combine them, Git stops and asks. Choose once:</p>
+<pre>git config --global pull.rebase true    # tidy straight line
+git config --global pull.rebase false   # merge commits</pre>
+<p>Pull before you start work each day, and small conflicts will stay small.</p>`,
+  q: { q: 'You want to see what is new online without changing your files. What do you run?', o: ['git fetch', 'git pull', 'git push'], w: 'Fetch only downloads. Pull also changes your branch.' } },
+{ z: 3, id: 'pull-requests', t: 'Pull requests, start to finish', b: `
+<p>A <b>pull request</b> (PR) asks your team to review a branch before it joins <code>main</code>. GitLab calls it a merge request.</p>
+<pre>git switch main
+git pull
+git switch -c fix/login-crash
+# edit files
+git add .
+git commit -m "Fix crash on empty password"
+git push -u origin fix/login-crash</pre>
+<p>Open the link that Git prints, or run <code>gh pr create</code>. In the description, say what changed, why, and how to test it. Write <code>Closes #142</code> to close that issue automatically when the PR merges.</p>
+<p>When reviewers ask for changes, commit and push to the same branch. The PR updates itself.</p>
+<h3>Three merge buttons on GitHub</h3>
+<ul><li><b>Create a merge commit</b>: keeps every commit and adds a merge commit.</li><li><b>Squash and merge</b>: turns the whole PR into one commit. Popular, since main stays easy to read.</li><li><b>Rebase and merge</b>: adds the commits in a straight line.</li></ul>
+<p>Afterwards:</p>
+<pre>git switch main
+git pull
+git branch -d fix/login-crash   # use -D after a squash merge
+git fetch --prune               # forget branches deleted online</pre>`,
+  q: { q: 'A reviewer asks for a change in your PR. What do you do?', o: ['Commit to the same branch and push', 'Close it and open a new PR', 'Commit the fix straight to main'], w: 'The PR follows the branch, so new commits appear in it.' } },
+{ z: 3, id: 'open-source', t: 'Contribute to open source with a fork', b: `
+<p>You can't push to a project you don't belong to. Instead, make your own online copy, called a <b>fork</b>, and send a pull request from it.</p>
+<ol><li>Read the project's <code>CONTRIBUTING</code> file. For anything big, open an issue first and ask.</li><li>Press Fork on GitHub, then clone your fork.</li><li>Add the original project as a second remote:</li></ol>
+<pre>git clone https://github.com/you/project.git
+cd project
+git remote add upstream https://github.com/original/project.git
+git fetch upstream
+git switch -c fix-typo upstream/main</pre>
+<p>Commit, push to your fork with <code>git push -u origin fix-typo</code>, and open the pull request. To keep your fork fresh:</p>
+<pre>git switch main
+git fetch upstream
+git merge --ff-only upstream/main
+git push</pre>
+<p>Good first contributions include fixing documentation, adding a missing test, or issues labelled <b>good first issue</b>.</p>`,
+  q: { q: 'In a fork, what does the remote called upstream usually mean?', o: ['The original project', 'Your own copy on GitHub', 'The files on your computer'], w: 'origin is your fork, upstream is the project you forked.' } },
+
+{ z: 4, id: 'rebase', t: 'Rebase: a straight history', lv: 16, b: `
+<p>While you worked on a branch, main moved. You could merge main into your branch. Or you could replay your commits as if you had started from the newest main:</p>
+<pre>git switch express
+git fetch
+git rebase origin/main</pre>
+<p>The result is one straight line that is easy to read. The replayed commits are <b>new copies with new IDs</b>.</p>
+<h3>If a conflict appears</h3>
+<pre># fix the file, then
+git add sign.txt
+git rebase --continue
+# or give up and go back to before
+git rebase --abort</pre>
+<p>During a rebase the labels feel swapped: <code>HEAD</code> is the branch you are moving onto, and the other side is your own commit.</p>
+<h3>The golden rule</h3>
+<p>Don't rebase commits that other people are using. On your own branch it is fine. If you pushed it earlier, you will need:</p>
+<pre>git push --force-with-lease</pre>
+<p>This refuses to overwrite commits you have not seen. Plain <code>--force</code> does not check, so avoid it.</p>`,
+  q: { q: 'When is rebasing a bad idea?', o: ['When others have based work on those commits', 'When your branch has more than one commit', 'When main has new commits'], w: 'Rebasing replaces commits. Anyone holding the old ones ends up with a tangle.' } },
+{ z: 4, id: 'interactive-rebase', t: 'Clean up commits before review', b: `
+<p>Commit messily while you work, then tidy up before anyone reviews it.</p>
+<pre>git rebase -i HEAD~4</pre>
+<p>Your editor opens with the last four commits, oldest first:</p>
+<pre>pick   1a2b3c4 Add search box
+fixup  5d6e7f8 oops
+reword 9a8b7c6 serch results
+pick   2b3c4d5 Add search tests</pre>
+<ul><li><code>pick</code>: keep it</li><li><code>reword</code>: change the message</li><li><code>squash</code>: join it to the one above and edit both messages</li><li><code>fixup</code>: join it to the one above and drop its message</li><li><code>edit</code>: pause here so you can change it</li><li><code>drop</code>: delete it</li></ul>
+<p>Move lines to change the order. Save and close to run it.</p>
+<h3>The professional shortcut</h3>
+<p>When a fix belongs to an earlier commit, say so as you go, and Git sorts it out later:</p>
+<pre>git commit --fixup 1a2b3c4
+git rebase -i --autosquash origin/main</pre>`,
+  q: { q: 'Which word joins a commit to the one above and throws away its message?', o: ['fixup', 'squash', 'reword'], w: 'squash also joins, but lets you keep and edit both messages.' } },
+{ z: 4, id: 'cherry-pick', t: 'Cherry-pick: take one commit', lv: 17, b: `
+<p>Sometimes you need a single commit from another branch, usually a fix that a released version needs today.</p>
+<pre>git log --oneline express       # find its ID
+git switch release/1.4
+git cherry-pick -x a1df6b4</pre>
+<p><code>-x</code> adds a line to the message saying where the commit came from, which helps when you trace it later. If there is a conflict, fix it, add the file, and run <code>git cherry-pick --continue</code>.</p>
+<p>The copy has a new ID, so the same change now exists twice. For ordinary work, merge or rebase the whole branch instead.</p>`,
+  q: { q: 'What does cherry-pick do to the original commit?', o: ['Nothing, it makes a copy', 'Moves it to your branch', 'Deletes it after copying'], w: 'The original stays where it was. The copy gets its own ID.' } },
+{ z: 4, id: 'tags', t: 'Tags, versions and releases', lv: 18, b: `
+<p>A tag is a permanent name for one commit. Teams use tags to mark released versions.</p>
+<pre>git tag -a v1.4.0 -m "Release 1.4.0"
+git push origin v1.4.0
+git tag                  # list
+git describe             # nearest tag to where you are</pre>
+<h3>What the numbers mean</h3>
+<p>Many projects follow <b>semantic versioning</b>: major.minor.patch.</p>
+<ul><li><b>1.4.0 to 1.4.1</b> (patch): bugs fixed, nothing else changes</li><li><b>1.4.1 to 1.5.0</b> (minor): something new, old uses still work</li><li><b>1.5.0 to 2.0.0</b> (major): something that used to work has changed</li></ul>
+<p>On GitHub you can turn a tag into a <b>Release</b> with notes and downloads: <code>gh release create v1.4.0 --generate-notes</code>.</p>
+<p>Never move a tag after publishing it. People and build systems trust that v1.4.0 is always the same code. Release 1.4.1 instead.</p>`,
+  q: { q: 'You add a feature and everything old still works. 2.3.1 becomes:', o: ['2.4.0', '2.3.2', '3.0.0'], w: 'New and compatible means the middle number goes up and the last one resets.' } },
+{ z: 4, id: 'workflows', t: 'How real teams organise branches', lv: 20, b: `
+<table class="stack"><thead><tr><th>Workflow</th><th>How it works</th><th>Suits</th></tr></thead><tbody>
+<tr><td><b>GitHub Flow</b></td><td>main can always be released. Branch, open a pull request, review, merge, deploy.</td><td>Most web teams. Start here.</td></tr>
+<tr><td><b>Trunk-based</b></td><td>Everyone merges tiny changes into main at least daily. Unfinished features are hidden behind switches called feature flags.</td><td>Teams with strong automatic tests</td></tr>
+<tr><td><b>Release branches</b></td><td>main moves on while release/1.4 only gets fixes, often by cherry-pick.</td><td>Apps with several supported versions</td></tr>
+<tr><td><b>Git Flow</b></td><td>Long-lived main and develop branches, plus feature, release and hotfix branches.</td><td>Scheduled releases. Heavy for small teams.</td></tr></tbody></table>
+<h3>Protect main</h3>
+<p>In the repository's settings on GitHub, add a rule for <code>main</code> that:</p>
+<ul><li>requires a pull request with at least one approval</li><li>requires automatic checks to pass</li><li>blocks force pushes and deletion</li></ul>
+<p>A <code>CODEOWNERS</code> file asks the right people for review automatically when their part of the project changes.</p>`,
+  q: { q: 'A small web team releases whenever something is ready. Which workflow fits?', o: ['GitHub Flow', 'Git Flow', 'Everyone pushes to main without review'], w: 'Short branches, pull requests and a main that can always be released.' } },
+{ z: 4, id: 'code-review', t: 'Give and receive good reviews', b: `
+<h3>When it is your code</h3>
+<ul><li>Keep pull requests small. A reviewer can think carefully about 200 lines, not 2,000.</li><li>Read your own diff first. You will find something.</li><li>Don't mix a bug fix with renaming or reformatting.</li><li>Say why in the description, and add a screenshot for anything visual.</li><li>Reply to every comment, even with just "Done".</li></ul>
+<h3>When it is someone else's</h3>
+<ul><li>Check in this order: does it do the right thing, is it safe, is it tested, can others read it?</li><li>Comment on the code, not the person. "This fails when the list is empty" is better than "You forgot the empty case".</li><li>Mark small preferences as optional, for example by starting with "nit:".</li><li>Leave style arguments to an automatic formatter.</li></ul>
+<h3>Try a pull request on your computer</h3>
+<pre>gh pr checkout 57
+# without the GitHub CLI
+git fetch origin pull/57/head:pr-57
+git switch pr-57</pre>`,
+  q: { q: 'Which pull request is easiest to review well?', o: ['One small fix with a clear reason', 'A fix plus a full reformat of the project', 'A month of work in one go'], w: 'Small and single-purpose lets the reviewer see what really changed.' } },
+
+{ z: 5, id: 'reflog', t: 'Rescue lost work with reflog', lv: 19, b: `
+<p>Git almost never deletes a commit straight away. Even after a bad reset or a deleted branch, it is usually still there. The <b>reflog</b> is a private diary of everywhere <code>HEAD</code> has been on this computer.</p>
+<pre>git reflog
+# a1df6b4 HEAD@{0}: reset: moving to HEAD~1
+# 4016e4f HEAD@{1}: commit: Add tunnel</pre>
+<p>Find the line from before things went wrong, then put a branch on it:</p>
+<pre>git switch -c rescue 4016e4f</pre>
+<p>Or move your current branch back: <code>git reset --hard HEAD@{1}</code>. That wipes uncommitted edits, so stash first if you have any.</p>
+<ul><li>By default, entries last 90 days, or 30 days for commits no branch can reach.</li><li>The reflog is not shared. A fresh clone starts with an empty one.</li><li>It cannot bring back work you never committed or staged. If you staged a file and lost it, <code>git fsck --lost-found</code> may find the contents.</li></ul>
+<p>The lesson for daily life: commit often. What is committed can nearly always be saved.</p>`,
+  q: { q: 'You deleted a branch with unmerged commits a minute ago. What helps?', o: ['git reflog, then a new branch at that ID', 'git pull', 'Nothing, the commits are gone'], w: 'The commits are still stored. The reflog tells you their IDs.' } },
+{ z: 5, id: 'bisect', t: 'Find the commit that broke it', b: `
+<p>It worked last month, it is broken today, and there are 500 commits in between. <code>git bisect</code> finds the guilty one in about nine steps by halving the range each time.</p>
+<pre>git bisect start
+git bisect bad                # now is broken
+git bisect good v1.3.0        # this version worked
+# Git jumps to the middle. Test it, then say:
+git bisect good               # or: git bisect bad
+# repeat until Git names the commit
+git bisect reset              # go back to where you were</pre>
+<p>If a command can test it, let Git do all the work. The command should succeed when the code is good and fail when it is bad:</p>
+<pre>git bisect start HEAD v1.3.0
+git bisect run npm test</pre>
+<p>If a version cannot be tested, use <code>git bisect skip</code>. This works best when every commit runs, which is one more reason to keep commits small and complete.</p>`,
+  q: { q: 'About how many tests does bisect need for 1,000 commits?', o: ['About 10', 'About 100', 'About 500'], w: 'Each test halves what is left: 1000, 500, 250 and so on. Ten halvings are enough.' } },
+{ z: 5, id: 'hooks', t: 'Hooks and automatic checks', b: `
+<h3>Hooks: checks on your computer</h3>
+<p>A hook is a script Git runs at a certain moment. Save this as <code>.git/hooks/pre-commit</code> and make it runnable with <code>chmod +x</code>. If it fails, the commit stops.</p>
+<pre>#!/bin/sh
+npm run lint</pre>
+<p>Useful ones are <code>pre-commit</code>, <code>commit-msg</code> and <code>pre-push</code>. The <code>.git</code> folder is not shared, so teams use a tool such as pre-commit or Husky to give everyone the same hooks. Anyone can skip them with <code>--no-verify</code>, so they are a convenience and not a guarantee.</p>
+<h3>CI: checks everybody gets</h3>
+<p><b>Continuous integration</b> runs your tests on a server for every push. On GitHub, add <code>.github/workflows/test.yml</code>:</p>
+<pre>name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test</pre>
+<p>This example is for a Node project; change the last steps for your language, and check each action's page for its current version. Then make the check required in your rule for <code>main</code>, so broken code can't be merged.</p>`,
+  q: { q: 'Why isn\'t a pre-commit hook enough to protect main?', o: ['Anyone can skip it on their own computer', 'Hooks only run on Windows', 'Hooks run after the push'], w: 'Use hooks for quick feedback and required CI checks for enforcement.' } },
+{ z: 5, id: 'worktrees', t: 'Worktrees, submodules and big files', b: `
+<h3>Worktrees: two branches open at once</h3>
+<p>Instead of stashing, open another branch in a second folder that shares the same repository:</p>
+<pre>git worktree add ../railway-hotfix main
+git worktree list
+git worktree remove ../railway-hotfix</pre>
+<p>A branch can only be open in one worktree at a time. If you are already on <code>main</code>, add <code>-b hotfix</code> before the path to start a new branch from it.</p>
+<h3>Submodules: a repository inside another</h3>
+<pre>git submodule add https://github.com/team/shared.git shared
+git clone --recurse-submodules https://github.com/you/app.git
+git submodule update --init --recursive</pre>
+<p>Your project stores one exact commit of the other repository. Submodules confuse many teams, so prefer your language's package manager when you can.</p>
+<h3>Large files</h3>
+<p>Git keeps every version forever, so videos and datasets make a repository slow. <b>Git LFS</b> stores a small pointer in Git and the file elsewhere:</p>
+<pre>git lfs install
+git lfs track "*.psd"
+git add .gitattributes</pre>
+<h3>Very big repositories</h3>
+<pre>git clone --filter=blob:none URL    # download old file contents only when needed
+git clone --depth 1 URL             # newest commit only, handy for CI
+git sparse-checkout set apps/web    # show only some folders
+git maintenance start               # tidy in the background</pre>`,
+  q: { q: 'You need to fix main while a long test runs on your branch. What fits best?', o: ['git worktree add', 'git submodule add', 'git lfs track'], w: 'A worktree gives main its own folder, so your running test is not disturbed.' } },
+{ z: 5, id: 'security', t: 'Secrets, signing and staying safe', b: `
+<h3>If you commit a password or key</h3>
+<ol><li><b>Cancel it first.</b> Make a new one with the service and switch the old one off. Assume it was copied the moment you pushed.</li><li>Check the service's logs for use you don't recognise.</li><li>Then clean the history if you need to, with <a href="https://github.com/newren/git-filter-repo">git filter-repo</a>. Everyone must clone again afterwards.</li></ol>
+<p>Cleaning history alone does not make the secret safe. Forks, clones and cached pages may still have it.</p>
+<h3>Prevent it</h3>
+<ul><li>Keep secrets in environment variables or a secrets manager, and put <code>.env</code> in <code>.gitignore</code>.</li><li>Turn on secret scanning and push protection in your GitHub settings.</li><li>Read <code>git diff --staged</code> before you commit.</li></ul>
+<h3>Sign your commits</h3>
+<p>Anyone can type any name into <code>user.name</code>. A signature proves a commit came from you. With an SSH key:</p>
+<pre>git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true</pre>
+<p>Add the same key on GitHub as a <b>signing key</b>, and your commits will show as Verified.</p>
+<p>Be careful with repositories from strangers: read build scripts and hooks before running them.</p>`,
+  q: { q: 'You pushed an API key to GitHub. What do you do first?', o: ['Cancel the key and make a new one', 'Delete the file and commit', 'Rewrite the history'], w: 'Only cancelling the key makes the leaked copy useless.' } },
+{ z: 5, id: 'internals', t: 'What is inside .git', b: `
+<p>Underneath, Git is a simple store. You give it content, and it gives back an ID calculated from that content. There are four kinds of object:</p>
+<ul><li><b>Blob</b>: the contents of a file, without its name</li><li><b>Tree</b>: a folder listing, with names pointing to blobs and other trees</li><li><b>Commit</b>: one tree, its parent commits, author and message</li><li><b>Tag</b>: a named, annotated pointer to an object</li></ul>
+<p>See it for yourself in any repository:</p>
+<pre>git cat-file -p HEAD            # the commit
+git cat-file -p HEAD^{tree}     # its folder listing
+git rev-parse main              # the ID main points to
+git count-objects -vH           # how much space it uses</pre>
+<h3>What this explains</h3>
+<ul><li>Branches are cheap because each is only a name pointing to one ID.</li><li>Changing a commit changes its ID, and so the ID of every commit after it. That is why rebasing makes new commits.</li><li>Identical files are stored once, however many commits contain them.</li><li>A commit is a full snapshot, not a list of changes. Git works out a diff when you ask for one.</li></ul>
+<p>IDs use SHA-1 today, which gives 40 characters. New repositories will use the longer SHA-256 from Git 3.0. Your existing ones carry on as they are.</p>`,
+  q: { q: 'What is a branch, inside Git?', o: ['A name pointing to one commit', 'A full copy of the project', 'A list of all changed lines'], w: 'That is why creating a branch is instant.' } },
+{ z: 5, id: 'pro-setup', t: 'A professional setup and what comes next', b: `
+<h3>Settings worth having</h3>
+<pre>git config --global push.autoSetupRemote true   # no more -u
+git config --global fetch.prune true            # forget deleted branches
+git config --global rebase.autoStash true       # stash during a rebase
+git config --global rerere.enabled true         # remember conflict fixes
+git config --global merge.conflictStyle zdiff3  # clearer conflicts
+git config --global diff.algorithm histogram    # neater diffs
+git config --global branch.sort -committerdate  # newest branches first</pre>
+<h3>Shortcuts</h3>
+<pre>git config --global alias.st "status -sb"
+git config --global alias.lg "log --oneline --graph --all"
+git config --global alias.last "log -1 HEAD --stat"</pre>
+<h3>Show that you can do it</h3>
+<ol><li>Put a real project on GitHub with a README, a <code>.gitignore</code> and clear commits.</li><li>Protect <code>main</code> and make every change by pull request, even alone.</li><li>Add a CI check, then tag and release v1.0.0.</li><li>Get one pull request merged into someone else's project.</li><li>Break a practice repository on purpose and rescue it with reflog.</li></ol>
+<h3>Go deeper</h3>
+<ul><li><a href="https://git-scm.com/book">Pro Git</a>, the free official book</li><li><a href="https://git-scm.com/docs">The official reference</a></li><li><a href="https://docs.github.com">GitHub's documentation</a></li></ul>
+<p>Now take the final test and see what has stuck.</p>`,
+  q: { q: 'What does push.autoSetupRemote change?', o: ['git push works on a new branch without -u', 'Git pushes after every commit', 'Git creates repositories on GitHub'], w: 'It links a new branch to its online copy on the first push.' } }
+];
+const CHEATS = [
+  ['Start', [['git init', 'Track this folder'], ['git clone <url>', 'Copy an online project'], ['git config --global user.name "You"', 'Set your name']]],
+  ['Look', [['git status', 'What is going on?'], ['git log --oneline --graph --all', 'All history as a drawing'], ['git diff', 'Edits not staged'], ['git diff --staged', 'What I am about to commit'], ['git show <id>', 'One commit in full'], ['git blame <file>', 'Who last changed each line']]],
+  ['Save', [['git add <file>', 'Stage a file'], ['git add -p', 'Stage change by change'], ['git commit -m "Message"', 'Save what is staged'], ['git commit --amend', 'Replace the last commit']]],
+  ['Undo', [['git restore <file>', 'Throw away edits'], ['git restore --staged <file>', 'Unstage, keep edits'], ['git reset --soft HEAD~1', 'Undo commit, keep it staged'], ['git reset --hard HEAD~1', 'Undo commit and erase it'], ['git revert <id>', 'Safe undo for pushed work'], ['git reflog', 'Find lost commits']]],
+  ['Branch', [['git switch -c <name>', 'Create and move'], ['git switch <name>', 'Move'], ['git merge <name>', 'Bring it into this branch'], ['git merge --abort', 'Cancel a messy merge'], ['git branch -d <name>', 'Delete a merged branch'], ['git stash', 'Set work aside'], ['git stash pop', 'Bring it back']]],
+  ['Share', [['git remote add origin <url>', 'Save the online address'], ['git push -u origin <name>', 'First push of a branch'], ['git push', 'Send commits'], ['git fetch', 'Download, change nothing'], ['git pull --rebase', 'Get new work, mine on top'], ['git fetch --prune', 'Forget deleted branches']]],
+  ['Professional', [['git rebase origin/main', 'Replay my work on the newest main'], ['git rebase -i HEAD~4', 'Tidy the last four commits'], ['git push --force-with-lease', 'Push after a rebase'], ['git cherry-pick -x <id>', 'Copy one commit here'], ['git tag -a v1.0.0 -m "Release"', 'Mark a version'], ['git bisect start', 'Hunt for a bad commit'], ['git worktree add ../dir <name>', 'Second branch, second folder']]]
+];
+if (typeof module !== 'undefined') module.exports = { STAGES, LESSONS, CHEATS };
+
+</script><script>
+{
+const $ = i => document.getElementById(i), esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const COL = ['#d2301c', '#1565c0', '#7b3fa0', '#c25e00', '#00796b', '#8a4b2a'];
+const shuffle = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// ---------- progress: this browser ----------
+const KEY = 'git-railway-1';
+let P = { done: {}, stars: {}, best: 0, reset: 0 };
+const clean = d => ({ done: { ...(d && d.done) }, stars: { ...(d && d.stars) }, best: +(d && d.best) || 0, reset: +(d && d.reset) || 0 });
+try { P = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
+const local = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+const save = () => { local(); progress(); };
+const join = (a, b) => {
+  if (a.reset !== b.reset) return clean(a.reset > b.reset ? a : b);
+  const o = clean(a); Object.assign(o.done, b.done);
+  for (const k in b.stars) o.stars[k] = Math.max(o.stars[k] || 0, +b.stars[k] || 0);
+  o.best = Math.max(a.best, b.best); return o;
+};
+function progress() {
+  const n = LESSONS.filter(l => P.done[l.id]).length, st = LEVELS.reduce((a, _, i) => a + (P.stars[i + 1] || 0), 0), next = LESSONS.find(l => !P.done[l.id]);
+  $('prog').textContent = `${n} of ${LESSONS.length} lessons, ${st} of ${LEVELS.length * 3} stars`;
+  $('cta').href = next ? '#' + next.id : '#final-test'; $('cta').textContent = !next ? 'Take the final test' : n ? 'Continue: ' + next.t : 'Start lesson 1';
+  document.querySelectorAll('[data-l]').forEach(a => a.classList.toggle('done', !!P.done[a.dataset.l]));
+  document.querySelectorAll('[data-n]').forEach(a => { const s = P.stars[a.dataset.n] || 0; a.classList.toggle('won', !!s); a.lastChild.textContent = '\u2605'.repeat(s); });
+}
+// ---------- home, side list, cheat sheet ----------
+$('wag').innerHTML = ['edit', 'add', 'commit', 'push'].map((t, i) => { const x = 602 + i * 105; return `<path fill="#2a141c" d="M${x + 94} 298h14v6h-14z"/><path fill="#fff" d="M${x} 250h96v54h-96z"/><path fill="#ffd9cd" d="M${x} 288h96v16h-96z"/><path fill="#ffcd1f" d="M${x - 3} 242h102v10h-102z"/><g fill="#fff" stroke="#2a141c" stroke-width="6"><circle cx="${x + 24}" cy="318" r="13"/><circle cx="${x + 72}" cy="318" r="13"/></g><text x="${x + 48}" y="279" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="24" fill="#2a141c">${t}</text>`; }).join('');
+$('stages').innerHTML = STAGES.map((s, z) => `<div style="--c:light-dark(${COL[z]},color-mix(in srgb,${COL[z]} 60%,#fff))"><h3>${s.t}</h3><p>${s.d}</p><ol>${LESSONS.filter(l => l.z === z).map(l => `<li><a href="#${l.id}" data-l="${l.id}">${l.t}</a></li>`).join('')}</ol></div>`).join('');
+$('side').innerHTML = STAGES.map((s, z) => `<b>${s.t}</b>` + LESSONS.filter(l => l.z === z).map(l => `<a href="#${l.id}" data-l="${l.id}">${l.t}</a>`).join('')).join('');
+const cheats = () => {
+  const f = $('find').value.trim().toLowerCase();
+  $('cg').innerHTML = CHEATS.map(([t, r]) => { const m = r.filter(x => (t + ' ' + x.join(' ')).toLowerCase().includes(f)); return m.length ? `<section><h3>${t}</h3><dl>${m.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl></section>` : ''; }).join('');
+  $('cn').hidden = !!$('cg').innerHTML;
+};
+$('find').addEventListener('input', cheats); cheats();
+// ---------- questions ----------
+function ask(box, q, done) {
+  const opts = shuffle(q.o.map((t, i) => ({ t, ok: i === 0 })));
+  box.innerHTML = `<h3>${esc(q.q)}</h3><p></p><div class="opts">${opts.map(o => `<button type="button">${esc(o.t)}</button>`).join('')}</div><p class="why" aria-live="polite"></p>`;
+  const bs = [...box.querySelectorAll('.opts button')], why = box.querySelector('.why'); why.style.marginBottom = 0;
+  bs.forEach((b, i) => b.addEventListener('click', () => done(opts[i].ok, b, bs, why, bs[opts.findIndex(o => o.ok)])));
+}
+// ---------- lessons ----------
+const pretty = h => h.replace(/<pre>([\s\S]*?)<\/pre>/g, (m, c) => `<div class="code"><button type="button" class="cp">Copy</button><pre tabindex="0">${c.replace(/(^|\s)(#[^\n]*)/g, '$1<i>$2</i>')}</pre></div>`);
+function lesson(l) {
+  const i = LESSONS.indexOf(l), nx = LESSONS[i + 1], pv = LESSONS[i - 1];
+  $('art').innerHTML = `<p class="soft" style="margin:0">${STAGES[l.z].t}, stop ${i + 1} of ${LESSONS.length}</p><h1>${l.t}</h1>${pretty(l.b)}${l.lv ? `<div class="q row" style="justify-content:space-between"><div><h3>Practise it in the game</h3><p style="margin:6px 0 0">Level ${l.lv}: ${LEVELS[l.lv - 1].t}</p></div><a class="btn go" href="#level-${l.lv}">Play level ${l.lv}</a></div>` : ''}<div class="q" id="qz"></div><div class="row" style="margin-top:24px">${pv ? `<a class="btn" href="#${pv.id}">Previous</a>` : ''}<a class="btn go" href="#${nx ? nx.id : 'final-test'}">${nx ? 'Next: ' + nx.t : 'Take the final test'}</a></div>`;
+  ask($('qz'), l.q, (ok, b, bs, why) => {
+    if (ok) { b.className = 'yes'; bs.forEach(x => x.disabled = true); why.textContent = 'Correct. ' + l.q.w; P.done[l.id] = 1; save(); }
+    else { b.className = 'no'; b.disabled = true; why.textContent = 'Not that one. Try again.'; }
+  });
+  document.querySelectorAll('#side a').forEach(a => a.dataset.l === l.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+$('art').addEventListener('click', async e => {
+  const b = e.target.closest('.cp'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.nextSibling.textContent); b.textContent = 'Copied'; }
+  catch (x) { getSelection().selectAllChildren(b.nextSibling); b.textContent = 'Selected, now copy'; }
+  setTimeout(() => b.textContent = 'Copy', 1800);
+});
+// ---------- final test ----------
+let T = null;
+function test() {
+  if (T) return testQ();
+  $('tst').innerHTML = `<h1>Final test</h1><p>Twenty questions picked from all six lines. You need 16 to pass. Questions change each time, so take it as often as you like.</p>${P.best ? `<p><b>Your best score: ${P.best} of 20</b></p>` : ''}<button class="go" id="t0">Start the test</button>`;
+  $('t0').onclick = () => { T = { qs: shuffle(LESSONS).slice(0, 20), i: 0, ok: 0, miss: [] }; testQ(); };
+}
+function testQ() {
+  if (T.i === T.qs.length) {
+    const { ok, miss } = T, pass = ok >= 16; T = null; P.best = Math.max(P.best, ok); save();
+    $('tst').innerHTML = `<h1>${pass ? 'You passed' : 'Not yet'}: ${ok} of 20</h1><p>${pass ? 'You know Git well enough to work on a professional team. Now use it on a real project.' : 'You need 16. Read the lessons below, then try again.'}</p>${miss.length ? `<h3>Worth another look</h3><ul>${miss.map(l => `<li><a href="#${l.id}">${l.t}</a></li>`).join('')}</ul>` : ''}<div class="row"><button class="go" id="t1">Try again</button><a class="btn" href="#free-play">Practise in free play</a></div>`;
+    $('t1').onclick = () => { test(); $('t0').click(); }; return;
+  }
+  const l = T.qs[T.i];
+  $('tst').innerHTML = `<h1>Final test</h1><p class="soft">Question ${T.i + 1} of 20, ${T.ok} correct so far</p><div class="q" id="tq" style="margin-top:0"></div><button class="go" id="tn" hidden style="margin-top:16px">${T.i === 19 ? 'See my result' : 'Next question'}</button>`;
+  ask($('tq'), l.q, (ok, b, bs, why, right) => {
+    bs.forEach(x => x.disabled = true); right.className = 'yes'; if (ok) T.ok++; else { b.className = 'no'; T.miss.push(l); }
+    why.textContent = (ok ? 'Correct. ' : 'Not quite. ') + l.q.w; T.i++; $('tn').hidden = false; $('tn').focus();
+  });
+  $('tn').onclick = testQ;
+}
+// ---------- map drawing ----------
+const wrap = t => { const o = ['']; for (const w of t.split(' ')) { if (o[o.length - 1] && (o[o.length - 1] + ' ' + w).length > 15) o.push(w); else o[o.length - 1] += (o[o.length - 1] ? ' ' : '') + w; } if (o.length > 2) o.splice(1, 9, o[1].slice(0, 13) + '\u2026'); return o.map(x => x.length > 17 ? x.slice(0, 16) + '\u2026' : x); };
+const TRAIN = '<g id="ID"><ellipse cx="0" cy="15" rx="30" ry="5" fill="#0003"/><path fill="#2a141c" d="M-27-22h22v32h-22z"/><path fill="#ffcd1f" d="M-30-27h28v6h-28zM-22-16h12v11h-12zM10-24h16v5h-16z"/><path fill="#d2301c" d="M-5-10h28q6 0 6 7v13h-34z"/><path fill="#2a141c" d="M13-20h9v10h-9z"/><path fill="#ffcd1f" d="M29 6l7 8h-9z"/><g fill="#fff" stroke="#2a141c" stroke-width="3"><circle cx="-17" cy="10" r="6"/><circle cx="1" cy="10" r="6"/><circle cx="18" cy="10" r="6"/></g></g>';
+const last = {};
+function draw(box, g, remote) {
+  const s = g.s, C = s.commits, W = 128, tk = box.id, wide = Math.max(box.clientWidth, 280);
+  const refs = remote ? { ...s.remote.branches } : { ...s.branches }, track = remote ? {} : s.tracking, tags = remote ? s.remote.tags : s.tags, head = remote ? null : g.headId();
+  const live = g.reach([...Object.values(refs), ...Object.values(track), ...Object.values(tags), head]);
+  const ids = (remote ? [...live] : Object.keys(s.local)).sort((a, b) => C[a].n - C[b].n);
+  if (!ids.length) {
+    const txt = remote ? ['Nothing here yet.', 'Push to send your first commits.'] : s.repo ? ['Repository ready, no stations yet.', 'Your first commit builds one.'] : ['No railway yet.', 'Start one with git init.'];
+    box.innerHTML = `<svg width="${wide}" height="170" role="img" aria-label="${txt.join(' ')}">${trees(wide, 170)}${s.repo && !remote ? `<path d="M0 128h${wide}" stroke="#7a5230" stroke-width="18" stroke-dasharray="6 9"/><path d="M0 128h${wide}" stroke="${COL[0]}" stroke-width="6"/><g transform="translate(60 116)">${TRAIN.replace('id="ID"', '')}</g>` : ''}<rect x="${wide / 2 - 136}" y="42" width="272" height="50" rx="8" fill="var(--bg)"/><g fill="var(--ink)" text-anchor="middle" font-size="15"><text x="${wide / 2}" y="63" font-weight="700">${txt[0]}</text><text x="${wide / 2}" y="82">${txt[1]}</text></g></svg>`; return;
+  }
+  const col = {}, lane = {}, used = [];
+  ids.forEach(i => col[i] = Math.max(-1, ...C[i].parents.map(p => col[p] === undefined ? -1 : col[p])) + 1);
+  const free = (l, a, b) => { for (let c = a; c <= b; c++) if (used[l] && used[l].has(c)) return false; return true; };
+  const chain = (tip, zero, follow) => {
+    const run = []; let i = tip; while (i && lane[i] === undefined && col[i] !== undefined) { run.push(i); i = C[i].parents[0]; }
+    if (!run.length) return;
+    const a = col[run[run.length - 1]], b = col[tip]; let l = zero ? 0 : 1;
+    if (follow && i && free(lane[i], a, b)) l = lane[i]; else while (!free(l, Math.max(0, a - 1), b)) l++;
+    used[l] = used[l] || new Set(); run.forEach(x => { lane[x] = l; used[l].add(col[x]); });
+  };
+  if (refs.main) chain(refs.main, true);
+  Object.keys(refs).forEach(b => chain(refs[b], !refs.main)); Object.values(track).forEach(t => chain(t, false, true)); [head, ...Object.values(tags)].forEach(t => t && chain(t)); [...ids].reverse().forEach(i => chain(i));
+  const pills = {}, add = (i, p) => (pills[i] = pills[i] || []).push(p);
+  for (const b in refs) add(refs[b], { t: b, k: b === s.head.ref && !remote ? 2 : 1 });
+  for (const b in track) add(track[b], { t: b, k: 3 });
+  for (const t in tags) add(tags[t], { t, k: 4 });
+  if (!remote && !s.head.ref && head) add(head, { t: 'HEAD, detached', k: 5 });
+  const nl = used.length, y = []; let h = 0;
+  for (let l = 0; l < nl; l++) { const m = Math.max(0, ...ids.filter(i => lane[i] === l).map(i => (pills[i] || []).length)); h += (l ? 8 : 34) + m * 25 + 34; y[l] = h; h += 78; }
+  const w = Math.max(wide, (Math.max(...Object.values(col)) + 1) * W + 30), X = i => 72 + col[i] * W, Y = i => y[lane[i]];
+  let a = '', b = '';
+  for (const i of ids) C[i].parents.forEach((p, k) => {
+    if (col[p] === undefined) return;
+    const x1 = X(p), y1 = Y(p), x2 = X(i), y2 = Y(i), dead = !live.has(i), c = dead ? '#8b8b80' : COL[(k ? lane[p] : lane[i]) % 6];
+    const d = y1 === y2 ? `M${x1} ${y1}H${x2}` : k ? `M${x1} ${y1}H${x2 - W}C${x2 - W / 2} ${y1} ${x2 - W / 2} ${y2} ${x2} ${y2}` : `M${x1} ${y1}C${x1 + W / 2} ${y1} ${x1 + W / 2} ${y2} ${x1 + W} ${y2}H${x2}`;
+    a += `<path d="${d}" stroke="#7a5230" stroke-width="18" stroke-dasharray="6 9"/>`; b += `<path d="${d}" stroke="${c}" stroke-width="6"${dead ? ' stroke-dasharray="10 7"' : ''}/>`;
+  });
+  const first = ids[0], sx = X(first), sy = Y(first); a = `<path d="M0 ${sy}H${sx}" stroke="#7a5230" stroke-width="18" stroke-dasharray="6 9"/>` + a; b = `<path d="M0 ${sy}H${sx}" stroke="${COL[0]}" stroke-width="6"/>` + b;
+  let st = '';
+  for (const i of ids) {
+    const x = X(i), yy = Y(i), dead = !live.has(i), ln = wrap(C[i].msg);
+    st += `<g><circle cx="${x}" cy="${yy}" r="12" fill="#fff" stroke="${dead ? '#8b8b80' : COL[lane[i] % 6]}" stroke-width="6"/><rect x="${x - 58}" y="${yy + 20}" width="116" height="${22 + ln.length * 15}" rx="6" fill="var(--bg)" opacity="${dead ? .75 : 1}"/><g text-anchor="middle" fill="var(--ink)" font-size="13"${dead ? ' opacity=".8"' : ''}>${ln.map((t, k) => `<text x="${x}" y="${yy + 35 + k * 15}" font-weight="700">${esc(t)}</text>`).join('')}<text x="${x}" y="${yy + 35 + ln.length * 15}" class="m">${dead ? 'lost ' : ''}${i}</text></g>`;
+    (pills[i] || []).forEach((p, k) => {
+      const pw = Math.min(124, p.t.length * 7.6 + 20), py = yy - (i === head ? 56 : 42) - k * 25, f = p.k === 4 ? '#ffcd1f' : p.k === 3 ? '#fff' : p.k === 5 ? '#2a141c' : COL[(p.t === 'main' ? 0 : lane[i] || 1) % 6];
+      st += `<rect x="${x - pw / 2}" y="${py}" width="${pw}" height="22" rx="4" fill="${f}"${p.k === 2 ? ' stroke="#ffcd1f" stroke-width="3"' : ''}/><text x="${x}" y="${py + 15.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${p.k === 3 || p.k === 4 ? '#2a141c' : '#fff'}">${esc(p.t.length > 15 ? p.t.slice(0, 14) + '\u2026' : p.t)}</text>`;
+    }); st += '</g>';
+  }
+  const tr = head ? `<g transform="translate(${X(head)} ${Y(head) - 10})">${TRAIN.replace('ID', 'train')}</g>` : '';
+  const say = `${remote ? 'GitHub' : 'Your'} history: ` + ids.map(i => C[i].msg + (pills[i] ? ' (' + pills[i].map(p => p.t).join(', ') + ')' : '')).join(', ') + (head ? '. You are at ' + C[head].msg : '');
+  box.innerHTML = `<svg width="${w}" height="${h}" role="img" aria-label="${esc(say)}">${trees(w, h)}<g fill="none">${a}${b}</g>${st}${tr}</svg>`;
+  const fx = head ? X(head) : w;
+  if (head) {
+    const o = last[tk], el = box.querySelector('#train');
+    if (o && (o[0] !== X(head) || o[1] !== Y(head)) && el.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) el.animate([{ transform: `translate(${o[0] - X(head)}px,${o[1] - Y(head)}px)` }, { transform: 'none' }], { duration: 600, easing: 'ease-in-out' });
+    last[tk] = [X(head), Y(head)];
+  }
+  box.scrollLeft = fx - box.clientWidth * .6;
+}
+function trees(w, h) { let o = '', r = 7; for (let i = 0; i < w * h / 9000; i++) { r = r * 16807 % 2147483647; const x = r % w; r = r * 16807 % 2147483647; const y = r % h, k = 9 + r % 9; o += `<circle cx="${x}" cy="${y}" r="${k}" fill="var(--tree)"/>`; } return o; }
+// ---------- game ----------
+let g = new GitSim(), lv = 0, count = 0, undo = [], hints = 0, told = false, won = false, hist = [], hp = 0;
+const L = () => LEVELS[lv - 1];
+const fill = t => t.replace(/\{([^}]*[a-z][^}]*)\}/gi, (m, k) => /^\d+$/.test(k) ? m : (Object.values(g.s.commits).find(c => c.msg === k) || {}).id || m);
+$('lvs').innerHTML = LEVELS.map((l, i) => `<a href="#level-${i + 1}" data-n="${i + 1}" title="${esc(l.t)}" aria-label="Level ${i + 1}, ${esc(l.t)}">${i + 1}<span></span></a>`).join('') + '<a class="fp" href="#free-play" data-free>Free play<span></span></a>';
+const FREE = ['git', 'status', 'add', '.', 'commit', '-m', '"Change"', 'switch', '-c', 'feature', 'main', 'merge', 'log', '--oneline', 'push', '-u', 'origin', 'pull', 'help'];
+function start(n) {
+  lv = n; g = new GitSim(); count = 0; undo = []; hints = 0; told = won = false; delete last.m1;
+  if (n) L().go(g); else { g.must('git init'); g.save('Open Central station', { 'map.txt': 'Central' }); g.link(); g.must('git push -u origin main'); g.write('menu.txt', 'Tea'); }
+  $('out').innerHTML = ''; $('msg').innerHTML = ''; $('cmd').value = '';
+  print('', n ? 'Type a command, or tap the words below in order. git status is always a good first look.' : 'Do anything you like. Type help to see every command.');
+  $('gt').textContent = n ? `Level ${n}: ${L().t}` : 'Free play'; $('gs').innerHTML = n ? `${esc(L().say)}<br><b>${esc(L().learn)}</b>` : 'No goals here. Build branches, cause conflicts and rescue them. Tap a file to edit it, or make one with <code>echo "text" &gt; new.txt</code>.';
+  $('tiles').innerHTML = (n ? L().tiles.map(fill) : FREE).map(t => `<button type="button">${esc(t)}</button>`).join('') + '<button type="button" class="bk">Delete word</button>';
+  $('bh').hidden = !n;
+  document.querySelectorAll('#lvs a').forEach(a => { if ((n && a.dataset.n == n) || (!n && 'free' in a.dataset)) { a.setAttribute('aria-current', 'page'); $('lvs').scrollLeft = a.offsetLeft - $('lvs').offsetLeft - 80; } else a.removeAttribute('aria-current'); });
+  paint();
+}
+function print(c, t, err) {
+  const o = $('out'); if (c) { const d = document.createElement('div'); d.className = 'c'; d.textContent = '$ ' + c; o.append(d); }
+  if (t) { const d = document.createElement('div'); if (err) d.className = 'e'; d.textContent = t; o.append(d); } o.scrollTop = o.scrollHeight;
+}
+function paint() {
+  const s = g.s; $('mr').hidden = !s.remote; draw($('m1'), g, false); if (s.remote) draw($('m2'), g, true);
+  const f = s.repo ? g.files() : { staged: [], changed: [], untracked: Object.keys(s.work), conflict: [] }, H = g.tree(g.headId()), note = {};
+  Object.keys(s.work).forEach(p => note[p] = g.ignored(p) ? 'ignored' : 'saved'); f.staged.forEach(([p]) => note[p] = 'staged'); f.changed.forEach(([p, k]) => note[p] = k === 'deleted' ? 'deleted' : 'edited'); f.untracked.forEach(p => note[p] = 'new'); f.conflict.forEach(p => note[p] = 'conflict');
+  const cl = n => n === 'edited' || n === 'new' ? 'ch' : n === 'conflict' ? 'cf' : '';
+  $('ar').innerHTML = `<div><b>Working folder</b>${Object.keys(note).sort().map(p => s.work[p] === undefined ? `<span>${esc(p)}<em>${note[p]}</em></span>` : `<button type="button" class="${cl(note[p])}" data-f="${esc(p)}">${esc(p)}<em>${note[p]}</em></button>`).join('') || '<em>Empty</em>'}${s.stash.length ? `<span>stash<em>${s.stash.length} on the shelf</em></span>` : ''}</div><div><b>Staging area</b>${f.staged.map(([p, k]) => `<span class="ch">${esc(p)}<em>${k}</em></span>`).join('') || '<em>Empty</em>'}</div><div><b>Last commit</b>${Object.keys(H).sort().map(p => `<span>${esc(p)}</span>`).join('') || '<em>None yet</em>'}</div>`;
+  $('bu').disabled = !undo.length; $('bu').style.opacity = undo.length ? 1 : .5;
+  if (!lv) { $('gg').innerHTML = ''; $('gc').textContent = ''; return; }
+  const ok = L().goals.map(x => { try { return !!x[1](s, g); } catch (e) { return false; } }), par = L().sol.filter(c => c[0] !== '!').length;
+  $('gg').innerHTML = L().goals.map((x, i) => `<li class="${ok[i] ? 'ok' : ''}">${esc(x[0])}</li>`).join('');
+  $('gc').textContent = `${count} command${count === 1 ? '' : 's'} used. Finish in ${par} for three stars. Looking around is free.`;
+  if (ok.every(Boolean) && !won) {
+    won = true; const st = told ? 1 : count <= par ? 3 : 2; P.stars[lv] = Math.max(P.stars[lv] || 0, st); save();
+    $('msg').innerHTML = `<div class="win"><div class="st" role="img" aria-label="${st} of 3 stars">${'\u2605'.repeat(st)}${'\u2606'.repeat(3 - st)}</div><h3 style="margin-top:8px">${lv === LEVELS.length ? 'You ran the whole railway' : 'Level complete'}</h3><p>${st === 3 ? 'As few commands as possible.' : told ? 'You looked at the answer. Restart and try it from memory for more stars.' : `It can be done in ${par}. Restart if you want the third star.`}</p><div class="row"><a class="btn go" href="${lv < LEVELS.length ? '#level-' + (lv + 1) : '#final-test'}">${lv < LEVELS.length ? 'Next level' : 'Take the final test'}</a><a class="btn" href="#${L().l}">Read the lesson</a></div></div>`;
+    $('msg').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+}
+const mark = () => { undo.push(JSON.stringify({ s: g.s, count })); if (undo.length > 60) undo.shift(); };
+function exec(line) {
+  line = line.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/(^|\s)[\u2013\u2014](?=\w)/g, '$1--').trim(); if (!line) return;
+  hist.push(line); hp = hist.length;
+  if (line === 'clear') { $('out').innerHTML = ''; return; }
+  const was = JSON.stringify({ s: g.s, count }), r = g.run(line.replace(/^Git\b/, 'git')); print(line, r.out, r.err);
+  if (r.changed) { undo.push(was); if (undo.length > 60) undo.shift(); if (r.git) count += line.split('&&').length; } else if (!r.out) print('', '(done, nothing changed)');
+  paint();
+}
+$('cf').addEventListener('submit', e => { e.preventDefault(); const v = $('cmd').value; $('cmd').value = ''; exec(v); });
+$('cmd').addEventListener('keydown', e => { if (e.key === 'ArrowUp' && hp > 0) { e.preventDefault(); $('cmd').value = hist[--hp]; } else if (e.key === 'ArrowDown' && hp < hist.length) { e.preventDefault(); $('cmd').value = hist[++hp] || ''; } });
+$('tiles').addEventListener('click', e => { const b = e.target.closest('button'), c = $('cmd'); if (!b) return; if (b.className) c.value = c.value.trimEnd().replace(/(^|\s)("[^"]*"|\S+)$/, ''); else c.value = (c.value.trimEnd() + ' ' + b.textContent).trimStart(); c.scrollLeft = 9999; });
+$('bu').onclick = () => { const u = undo.pop(); if (!u) return; const d = JSON.parse(u); g = new GitSim(d.s); count = d.count; if (won) { won = false; $('msg').innerHTML = ''; } print('', '(went back one step)'); paint(); };
+$('br').onclick = () => start(lv);
+$('bh').onclick = () => {
+  const h = L().hint; hints++;
+  const lines = h.slice(0, hints).map(t => `<p style="margin:0 0 8px">${esc(t)}</p>`).join('');
+  if (hints > h.length) { told = !won || told; $('msg').innerHTML = `<div class="msg">${lines}<p style="margin:0 0 8px"><b>The answer</b></p>${L().sol.map(c => `<div><code>${c[0] === '!' ? 'Edit ' + esc(c.slice(1).split('=')[0]) + ' and save it' : esc(fill(c))}</code></div>`).join('')}</div>`; }
+  else $('msg').innerHTML = `<div class="msg">${lines}<p class="soft" style="margin:0;font-size:15px">${hints < h.length ? 'Tap Hint again for more.' : 'Tap Hint again to see the answer. That limits this try to one star.'}</p></div>`;
+};
+let editing = null;
+$('ar').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; editing = b.dataset.f; $('dt').textContent = 'Edit ' + editing; $('ta').value = g.s.work[editing]; $('dlg').showModal(); });
+$('dc').onclick = () => $('dlg').close();
+$('ds').onclick = () => { const v = $('ta').value.replace(/\n+$/, ''); $('dlg').close(); if (v !== g.s.work[editing]) { mark(); g.write(editing, v); print('', `(you edited ${editing})`); paint(); } };
+// ---------- reset ----------
+let rt = 0;
+$('rs').onclick = () => { if (!rt) { $('rs').textContent = 'Tap again to erase all progress'; rt = setTimeout(() => { rt = 0; $('rs').textContent = 'Reset my progress'; }, 4000); return; } clearTimeout(rt); rt = 0; P = { done: {}, stars: {}, best: 0, reset: Date.now() }; save(); $('rs').textContent = 'Progress erased'; setTimeout(() => $('rs').textContent = 'Reset my progress', 2000); };
+// ---------- which view to show ----------
+let shown = '';
+function route(keep) {
+  const h = location.hash.slice(1), l = LESSONS.find(x => x.id === h), m = h.match(/^level-(\d+)$/);
+  const v = l ? 'lesson' : m && LEVELS[m[1] - 1] || h === 'game' || h === 'free-play' ? 'game' : h === 'cheat-sheet' ? 'cheats' : h === 'final-test' ? 'test' : 'home';
+  ['home', 'lesson', 'game', 'cheats', 'test'].forEach(x => $('v-' + x).hidden = x !== v);
+  document.querySelectorAll('nav [data-v]').forEach(a => a.dataset.v === (v === 'lesson' ? 'home' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (l) lesson(l);
+  if (v === 'game' && keep !== true) start(m ? +m[1] : h === 'free-play' ? 0 : LEVELS.findIndex((_, i) => !P.stars[i + 1]) + 1 || 1);
+  if (v === 'test') test();
+  document.title = (l ? l.t + ' | ' : v === 'game' ? 'Game | ' : v === 'cheats' ? 'Cheat sheet | ' : v === 'test' ? 'Final test | ' : '') + 'Git Railway';
+  progress(); if (shown) scrollTo(0, 0); shown = v;
+}
+addEventListener('hashchange', route);
+let ww = innerWidth; addEventListener('resize', () => { if (innerWidth !== ww) { ww = innerWidth; if (!$('v-game').hidden) paint(); } });
+route();
+}
+
+</script>
+</body></html>
